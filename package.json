@@ -1,0 +1,22 @@
+{
+  "name": "karthick-portfolio-redesign",
+  "version": "1.0.0",
+  "description": "This is a Next.js App Router implementation with a separate homepage and dedicated routes for projects, experience, expertise, about and contact.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5"
+  }
+}
