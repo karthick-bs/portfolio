@@ -1,0 +1,13 @@
+{
+  "defaultTitle": "Karthick B — Software Engineer | Full-Stack & GenAI",
+  "defaultDescription": "Software Engineer with 3+ years of production experience in React, React Native, Node.js and Generative AI.",
+  "defaultOgImage": "/og-image.png",
+  "index": false,
+  "follow": true,
+  "analytics": {
+    "googleAnalyticsId": "",
+    "googleTagManagerId": "",
+    "facebookPixelId": "",
+    "clarityId": ""
+  }
+}

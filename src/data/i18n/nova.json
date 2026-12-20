@@ -1,0 +1,513 @@
+{
+  "pl": {
+    "page": {
+      "title": "Nova, strony internetowe dla ambitnych marek",
+      "description": "Tworzymy nowoczesne strony internetowe, które wzmacniają wizerunek, przyciągają klientów i wspierają rozwój biznesu.",
+      "heading": "Nowe możliwości dla ambitnych marek"
+    },
+    "demoBanner": {
+      "label": "Ten template został zaprojektowany i wdrożony przez WebScale.",
+      "downloadLabel": "Pobierz template",
+      "downloadHref": "https://github.com/Wiktorkulas51/template-t001-nova",
+      "customizeLabel": "Zamów customizację",
+      "customizeHref": "https://webscale.pl/?utm_source=nova-demo&utm_medium=banner&utm_campaign=t001-nova-custom"
+    },
+    "navigation": {
+      "menu": [
+        {
+          "label": "O nas",
+          "href": "#zespol"
+        },
+        {
+          "label": "Usługi",
+          "href": "#uslugi"
+        },
+        {
+          "label": "Realizacje",
+          "href": "#realizacje"
+        },
+        {
+          "label": "Opinie",
+          "href": "#opinie"
+        }
+      ],
+      "cta": {
+        "label": "Rozpocznij projekt",
+        "hoverLabel": "Porozmawiajmy",
+        "href": "#kontakt"
+      },
+      "aria": {
+        "menuOpen": "Otwórz menu nawigacji",
+        "menuClose": "Zamknij menu",
+        "menuExpand": "Rozwiń podmenu",
+        "navMain": "Nawigacja główna",
+        "drawer": "Menu nawigacji"
+      },
+      "languageLabel": "Wybierz język"
+    },
+    "sections": {
+      "nova-hero-wireframe": {
+        "eyebrow": "STRATEGIA / DESIGN / TECHNOLOGIA",
+        "heading": "Nowe możliwości dla",
+        "headingAccent": "ambitnych marek",
+        "description": "Tworzymy nowoczesne strony internetowe, które wzmacniają wizerunek, przyciągają klientów i realnie wspierają rozwój biznesu.",
+        "primaryCTA": {
+          "label": "Rozpocznij projekt",
+          "href": "#kontakt"
+        },
+        "secondaryCTA": {
+          "label": "Poznaj nas",
+          "href": "#zespol"
+        },
+        "trustedBy": "Zaufali nam",
+        "trustItems": [
+          "MODO",
+          "LUMI",
+          "KOVO",
+          "NOMA",
+          "ASPEKT"
+        ],
+        "image": "/assets/images/t001-nova/t001-nova-hero.webp",
+        "imageAlt": "Strateg pracujący przy laptopie",
+        "stats": [
+          {
+            "value": "2000+",
+            "label": "Zrealizowanych projektów"
+          },
+          {
+            "value": "10+",
+            "label": "Lat doświadczenia"
+          },
+          {
+            "value": "800+",
+            "label": "Godzin pracy nad produktem"
+          },
+          {
+            "value": "150M+",
+            "label": "Przychodu u naszych klientów"
+          }
+        ]
+      },
+      "nova-projects": {
+        "title": "Pomysły zamieniamy w realne efekty",
+        "description": "Łączymy strategiczne myślenie, dopracowany design i nowoczesne technologie, aby tworzyć strony, które nie tylko wyglądają dobrze, ale przede wszystkim działają.",
+        "linkLabel": "Zobacz realizacje",
+        "linkHref": "#realizacje",
+        "items": [
+          {
+            "category": "Strony internetowe",
+            "title": "Marka premium z nową stroną",
+            "image": "/assets/images/t001-nova/t001-nova-project-laptop.webp",
+            "alt": "Laptop z projektem strony internetowej"
+          },
+          {
+            "category": "Wizerunek marki",
+            "title": "Nowy wizerunek dla ambitnej marki",
+            "image": "/assets/images/t001-nova/t001-nova-project-building.webp",
+            "alt": "Nowoczesny budynek jako przykład realizacji"
+          }
+        ]
+      },
+      "nova-services": {
+        "title": "Nasze usługi",
+        "description": "Kompleksowe wsparcie na każdym etapie, od koncepcji po wdrożenie i dalszy rozwój.",
+        "linkLabel": "Zobacz wszystkie",
+        "linkHref": "#uslugi",
+        "items": [
+          {
+            "number": "01.",
+            "icon": "palette",
+            "title": "UX/UI Design",
+            "description": "Nowoczesny i funkcjonalny design dopasowany do Twojej marki. Projektujemy doświadczenia, które są intuicyjne i wspierają cele biznesowe."
+          },
+          {
+            "number": "02.",
+            "icon": "browser",
+            "title": "Strony internetowe",
+            "description": "Szybkie, responsywne i zoptymalizowane rozwiązania dla biznesu. Tworzymy strony, które dobrze wyglądają i skutecznie prowadzą do kontaktu."
+          },
+          {
+            "number": "03.",
+            "icon": "paint-brush",
+            "title": "Identyfikacja wizualna",
+            "description": "Spójny wizerunek, który wyróżnia markę i buduje zaufanie. Łączymy strategię, typografię i detale w jeden rozpoznawalny kierunek."
+          },
+          {
+            "number": "04.",
+            "icon": "lifebuoy",
+            "title": "Wsparcie i rozwój",
+            "description": "Stała opieka i rozwój strony po uruchomieniu projektu. Pomagamy utrzymać stronę aktualną, sprawną i gotową na kolejne etapy."
+          }
+        ]
+      },
+      "nova-team": {
+        "title": "Ludzie, którzy tworzą wartość",
+        "description": "Jesteśmy zespołem specjalistów, którzy łączą pasję do technologii z wyczuciem dobrego designu. Każdy projekt dopasowujemy do marki, jej celów i odbiorców.",
+        "image": "/assets/images/t001-nova/t001-nova-about-team.webp",
+        "imageAlt": "Zespół Nova podczas pracy nad projektem",
+        "checks": [
+          "Strategiczne podejście",
+          "Indywidualne podejście",
+          "Realne wsparcie"
+        ],
+        "teamCount": "10+",
+        "teamLabel": "specjalistów w zespole",
+        "teamAriaLabel": "Nasz zespół",
+        "teamAvatars": [
+          {
+            "src": "/assets/images/t001-nova/t001-nova-avatar-01@220.webp",
+            "alt": "Członkini zespołu Nova"
+          },
+          {
+            "src": "/assets/images/t001-nova/t001-nova-avatar-02@220.webp",
+            "alt": "Członek zespołu Nova"
+          },
+          {
+            "src": "/assets/images/t001-nova/t001-nova-avatar-03@220.webp",
+            "alt": "Członkini zespołu Nova"
+          }
+        ],
+        "buttonLabel": "Poznaj zespół",
+        "buttonHref": "#zespol"
+      },
+      "faq3": {
+        "title": "Najczęściej zadawane pytania",
+        "description": "Najważniejsze informacje o współpracy, procesie i efektach, które mogą Państwa interesować przed rozpoczęciem projektu.",
+        "tagline": "FAQ",
+        "items": [
+          {
+            "q": "Ile trwa przygotowanie nowej strony internetowej?",
+            "a": "Standardowy projekt realizujemy zwykle w ciągu 2 do 4 tygodni. Termin zależy od zakresu strony, liczby podstron oraz szybkości przekazania materiałów."
+          },
+          {
+            "q": "Czy pomagacie w przygotowaniu treści i zdjęć?",
+            "a": "Tak. Możemy uporządkować istniejące materiały, przygotować strukturę treści oraz wskazać kierunek dla zdjęć i grafik, aby całość była spójna z marką."
+          },
+          {
+            "q": "Czy strona będzie dobrze działać na telefonie?",
+            "a": "Tak. Projektujemy od początku z myślą o telefonach, tabletach i komputerach. Każdy kluczowy widok sprawdzamy w kilku szerokościach ekranu."
+          },
+          {
+            "q": "Czy po publikacji mogę samodzielnie edytować stronę?",
+            "a": "Tak. Przygotowujemy strukturę tak, aby najważniejsze treści można było później łatwo aktualizować. Po wdrożeniu przekazujemy również krótką instrukcję obsługi."
+          }
+        ]
+      },
+      "testimonial-v2": {
+        "title": "Opinie, które mówią więcej",
+        "description": "Zobacz, jak współpraca z nami przełożyła się na lepszy wizerunek i wyniki naszych klientów.",
+        "tagline": "Opinie klientów",
+        "avatarAltPrefix": "Zdjęcie",
+        "items": [
+          {
+            "quote": "Nowa strona uporządkowała naszą komunikację i od pierwszego tygodnia zaczęła przyciągać lepsze zapytania.",
+            "author": "Anna Kowalska",
+            "initials": "AK",
+            "role": "Założycielka marki premium",
+            "avatar": "https://i.pravatar.cc/150?u=anna-kowalska"
+          },
+          {
+            "quote": "Proces był konkretny, sprawny i bardzo dobrze prowadzony. Dostaliśmy stronę, która naprawdę pasuje do naszej marki.",
+            "author": "Michał Nowak",
+            "initials": "MN",
+            "role": "Dyrektor operacyjny",
+            "avatar": "https://i.pravatar.cc/150?u=michal-nowak"
+          },
+          {
+            "quote": "W końcu możemy pokazać nasze realizacje w sposób, który oddaje ich jakość. Klienci od razu to zauważyli.",
+            "author": "Karolina Wójcik",
+            "initials": "KW",
+            "role": "Właścicielka studia",
+            "avatar": "https://i.pravatar.cc/150?u=karolina-wojcik"
+          }
+        ]
+      }
+    },
+    "footer": {
+      "eyebrow": "Twoja marka zasługuje na więcej",
+      "heading": "Zacznijmy tworzyć razem",
+      "description": "Porozmawiajmy o Twoim projekcie i sprawdźmy, jak możemy pomóc w rozwoju Twojej marki.",
+      "primaryLabel": "Skontaktuj się",
+      "primaryHref": "#kontakt",
+      "secondaryLabel": "Poznaj ofertę",
+      "secondaryHref": "#uslugi",
+      "legalLinks": [
+        {
+          "label": "Polityka prywatności",
+          "href": "/polityka-prywatnosci/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        }
+      ],
+      "footerLinks": [
+        {
+          "label": "O nas",
+          "href": "#zespol"
+        },
+        {
+          "label": "Usługi",
+          "href": "#uslugi"
+        },
+        {
+          "label": "Realizacje",
+          "href": "#realizacje"
+        },
+        {
+          "label": "Opinie",
+          "href": "#opinie"
+        }
+      ],
+      "ariaLegal": "Dokumenty prawne",
+      "ariaNavigation": "Nawigacja stopki",
+      "copyright": "Wszelkie prawa zastrzeżone.",
+      "attributionPrefix": "Projekt i wdrożenie: ",
+      "attributionLinkLabel": "WebScale",
+      "attributionLinkHref": "https://webscale.pl"
+    }
+  },
+  "en": {
+    "page": {
+      "title": "Karthick B — Software Engineer | Full-Stack & GenAI",
+      "description": "Software Engineer with 3+ years of production experience in React, React Native, Node.js and Generative AI.",
+      "heading": "Karthick B — Software Engineer"
+    },
+    "navigation": {
+      "menu": [
+        {
+          "label": "Experience",
+          "href": "#zespol"
+        },
+        {
+          "label": "Expertise",
+          "href": "#services"
+        },
+        {
+          "label": "Selected work",
+          "href": "#realizacje"
+        },
+        {
+          "label": "Career & education",
+          "href": "#faq"
+        }
+      ],
+      "cta": {
+        "label": "Download resume",
+        "hoverLabel": "Resume PDF",
+        "href": "/karthick_softwareENG.pdf"
+      },
+      "aria": {
+        "menuOpen": "Open navigation menu",
+        "menuClose": "Close menu",
+        "menuExpand": "Expand submenu",
+        "navMain": "Main navigation",
+        "drawer": "Navigation menu"
+      },
+      "languageLabel": "Choose language"
+    },
+    "sections": {
+      "nova-hero-wireframe": {
+        "eyebrow": "SOFTWARE ENGINEER / FULL-STACK / GENAI",
+        "heading": "I build software that works",
+        "headingAccent": "in production.",
+        "description": "Karthick B is a Software Engineer with 3+ years of production experience across React.js, React Native, Node.js, MongoDB and Generative AI.",
+        "primaryCTA": {
+          "label": "Download resume",
+          "href": "/karthick_softwareENG.pdf"
+        },
+        "secondaryCTA": {
+          "label": "Explore experience",
+          "href": "#zespol"
+        },
+        "trustedBy": "Core stack",
+        "trustItems": [
+          "React",
+          "Node.js",
+          "Mobile",
+          "GenAI"
+        ],
+        "image": "/assets/images/t001-nova/t001-nova-hero.webp",
+        "imageAlt": "Software development workspace",
+        "stats": [
+          {
+            "value": "3+",
+            "label": "Years of experience"
+          },
+          {
+            "value": "Web",
+            "label": "Full-stack development"
+          },
+          {
+            "value": "Mobile",
+            "label": "React Native"
+          },
+          {
+            "value": "GenAI",
+            "label": "LLM integrations"
+          }
+        ]
+      },
+      "nova-projects": {
+        "title": "Production work across platforms",
+        "description": "Selected work spanning web applications, React Native mobile apps, real-time systems and Generative AI workflows.",
+        "linkLabel": "Selected experience",
+        "linkHref": "#zespol",
+        "items": [
+          {
+            "category": "AI · Mobile",
+            "title": "VSM Empathy One",
+            "image": "/assets/images/t001-nova/t001-nova-project-laptop.webp",
+            "alt": "React Native AI training application"
+          },
+          {
+            "category": "Web · Mobile",
+            "title": "Punabrayog",
+            "image": "/assets/images/t001-nova/t001-nova-project-building.webp",
+            "alt": "Waste recycling and reuse platform"
+          }
+        ]
+      },
+      "nova-services": {
+        "title": "Technical expertise",
+        "description": "Production technologies and engineering practices used across web, mobile and AI-enabled applications.",
+        "linkLabel": "View experience",
+        "linkHref": "#zespol",
+        "items": [
+          {
+            "number": "01.",
+            "icon": "browser",
+            "title": "Full-Stack",
+            "description": "React.js, Next.js, Node.js, Express.js, REST APIs and modular application architecture."
+          },
+          {
+            "number": "02.",
+            "icon": "device-mobile",
+            "title": "Mobile",
+            "description": "Cross-platform React Native interfaces, offline synchronisation and responsive mobile workflows."
+          },
+          {
+            "number": "03.",
+            "icon": "database",
+            "title": "Data",
+            "description": "MongoDB, MySQL, Prisma ORM, Redis caching and Apache Kafka event-driven processing."
+          },
+          {
+            "number": "04.",
+            "icon": "sparkle",
+            "title": "Generative AI",
+            "description": "LLM APIs, prompt engineering, RAG concepts, embeddings and AI chatbot workflows."
+          }
+        ]
+      },
+      "nova-team": {
+        "title": "Experience with purpose",
+        "description": "Production experience across healthcare, insurance, analytics, e-commerce, waste management and AI-driven workplace training.",
+        "image": "/assets/images/t001-nova/t001-nova-project-laptop.webp",
+        "imageAlt": "Software development workspace",
+        "checks": [
+          "Full-stack feature ownership",
+          "REST APIs and authentication",
+          "Web, mobile and AI integration"
+        ],
+        "teamCount": "3+",
+        "teamLabel": "years building software",
+        "teamAriaLabel": "Professional experience",
+        "teamAvatars": [],
+        "buttonLabel": "Download resume",
+        "buttonHref": "/karthick_softwareENG.pdf"
+      },
+      "faq3": {
+        "title": "Career and education",
+        "description": "Professional experience and academic qualifications.",
+        "tagline": "Profile",
+        "items": [
+          {
+            "q": "Software Engineer — Inovatrik Technology",
+            "a": "November 2025 to present in Madurai. Full-stack development for Punabrayog, React Native and LLM integration for VSM Empathy One, UNHU insurance claim workflows and Book My Scans."
+          },
+          {
+            "q": "MERN Stack Developer — Designosoft",
+            "a": "April 2024 to May 2025 in Coimbatore. Work included Gnanmark analytics, an e-commerce and CMS web builder, and Kannada Devanga Matrimony."
+          },
+          {
+            "q": "MERN Stack Developer — Beleaf Technologies",
+            "a": "January 2023 to March 2024 in Madurai. Analytics and reporting modules, REST APIs, real-time chat, presence and notification features."
+          },
+          {
+            "q": "Education",
+            "a": "Master of Computer Applications with a specialization in Generative AI at SRM Institute of Science and Technology, Chennai, 2026 to present. Bachelor of Arts from The American College, Madurai, 2020."
+          }
+        ]
+      },
+      "testimonial-v2": {
+        "title": "Selected production work",
+        "description": "An overview of products and platforms represented in the portfolio.",
+        "tagline": "Projects",
+        "avatarAltPrefix": "Project",
+        "items": [
+          {
+            "quote": "Cross-platform React Native interfaces for an AI-driven workplace training simulator with scenario-based decisions and competency tracking.",
+            "author": "VSM Empathy One",
+            "initials": "VS",
+            "role": "React Native · LLM Integration",
+            "avatar": ""
+          },
+          {
+            "quote": "Web and mobile features for waste collection, recycling and reuse workflows using React.js, React Native, Node.js and REST APIs.",
+            "author": "Punabrayog",
+            "initials": "PU",
+            "role": "Full-Stack Development",
+            "avatar": ""
+          },
+          {
+            "quote": "Insurance claim submission, verification, processing and status tracking with JWT authentication and role-based access control.",
+            "author": "UNHU",
+            "initials": "UN",
+            "role": "Full-Stack Development",
+            "avatar": ""
+          }
+        ]
+      }
+    },
+    "footer": {
+      "eyebrow": "Open to software engineering opportunities",
+      "heading": "Let's build useful software",
+      "description": "Connect with Karthick B for full-time software engineering roles, product teams and technical opportunities.",
+      "primaryLabel": "Email Karthick",
+      "primaryHref": "mailto:karthick.dev.bs@gmail.com",
+      "secondaryLabel": "Download resume",
+      "secondaryHref": "/karthick_softwareENG.pdf",
+      "legalLinks": [
+        {
+          "label": "LinkedIn",
+          "href": "https://linkedin.com/in/karthick-b"
+        }
+      ],
+      "footerLinks": [
+        {
+          "label": "Experience",
+          "href": "#zespol"
+        },
+        {
+          "label": "Expertise",
+          "href": "#services"
+        },
+        {
+          "label": "Selected work",
+          "href": "#realizacje"
+        },
+        {
+          "label": "Career & education",
+          "href": "#faq"
+        }
+      ],
+      "ariaLegal": "Professional links",
+      "ariaNavigation": "Footer navigation",
+      "copyright": "© 2026 Karthick B.",
+      "attributionPrefix": "Software Engineer · ",
+      "attributionLinkLabel": "Full-Stack & GenAI",
+      "attributionLinkHref": "mailto:karthick.dev.bs@gmail.com"
+    }
+  }
+}

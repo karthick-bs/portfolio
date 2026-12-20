@@ -1,22 +1,41 @@
-# Karthick B Portfolio redesign
+# Nova - Free Tailwind CSS & Astro Portfolio Website Template
 
-This is a Next.js App Router implementation with a separate homepage and dedicated routes for projects, experience, expertise, about and contact.
+#### Preview
 
-## Add to your existing project
+ - [Demo](https://themewagon.github.io/nova-astro/)
 
-1. Back up your current `app` and `components` folders.
-2. Copy the folders from this package into your Next.js project.
-3. Ensure your `jsconfig.json` contains the `@/*` alias pointing to the project root. The standard Next.js alias is:
-   ```json
-   { "compilerOptions": { "baseUrl": ".", "paths": { "@/*": ["./*"] } } }
-   ```
-4. Run `npm run dev`.
+#### Download
+ - [Download from ThemeWagon](https://themewagon.com/themes/nova-astro/)
 
-The styling is in `app/globals.css`. This implementation uses CSS for its visual design and does not require extra UI packages. The `@import "tailwindcss"` line can remain if your project already uses Tailwind CSS.
+## Getting Started
 
-## Before publishing
+1. Clone Repository
+```
+git clone https://github.com/themewagon/nova-astro.git
+```
+2. Install Dependencies
+```
+npm i
+```
+3. Run the development server:
 
-- Verify dates, company names, project descriptions and skill levels.
-- Replace the abstract project visual panels with genuine screenshots you have permission to publish.
-- Add verified live demo / repository links where available.
-- Add your downloadable resume if desired.
+```bash
+npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
+```
+
+## Author 
+```
+Design and code is completely written by WebScale and development team. 
+```
+
+## License
+
+ - Design and Code is Copyright &copy; <a href="https://webscale.pl/" target="_blank">WebScale</a>
+ - Licensed cover under [MIT]
+ - Distributed by <a href="https://themewagon.com" target="_blank">ThemeWagon</a>

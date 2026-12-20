@@ -1,0 +1,17 @@
+{
+  "seo": {
+    "title": "Karthick B — Software Engineer",
+    "description": "Software Engineer with 3+ years of production experience in React, React Native, Node.js and Generative AI."
+  },
+  "heading": "Karthick B — Software Engineer",
+  "sections": [
+    { "id": "navbar", "variant": "floating" },
+    { "id": "hero", "variant": "nova" },
+    { "id": "portfolio", "variant": "nova" },
+    { "id": "novaServices", "variant": "default" },
+    { "id": "novaTeam", "variant": "default" },
+    { "id": "faq3", "variant": "default" },
+    { "id": "testimonials", "variant": "v2" },
+    { "id": "footer", "variant": "nova" }
+  ]
+}

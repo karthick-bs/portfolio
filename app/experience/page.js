@@ -1,7 +1,0 @@
-import SectionIntro from "@/components/SectionIntro";
-const roles=[
-["NOV 2025 — PRESENT","Software Engineer","Inovatrik Technology","Developing full-stack and AI-enabled mobile product features, including VSM Empathy One, Punabrayog, UNHU and Book My Scans."],
-["APR 2024 — MAY 2025","MERN Stack Developer","Designosoft · Coimbatore","Worked on Kannada Devanga Matrimony, an e-commerce and CMS web builder, and Gnanmark business analytics dashboards."],
-["JAN 2023 — MAR 2024","MERN Stack Developer","Beleaf Technologies · Madurai","Developed real-time chat, online presence and notification modules using Socket.io, MongoDB and Express.js, alongside Redis-cached APIs."]
-];
-export default function ExperiencePage(){return <section className="container page-shell"><SectionIntro eyebrow="CAREER / EDUCATION" title={<>The path behind<br/>the <em>products.</em></>} description="Professional experience and education, presented as a clear timeline."/><div className="timeline">{roles.map((r,i)=><article className="timeline-entry" key={r[2]}><span className="timeline-number">0{i+1}</span><div><p className="eyebrow">{r[0]}</p><h2>{r[1]}</h2><h3>{r[2]}</h3><p>{r[3]}</p></div></article>)}</div><div className="education-grid"><article><p className="eyebrow">2026 — PRESENT</p><h2>Master of Computer Applications</h2><p>Generative AI specialization · SRM Institute of Science and Technology, Chennai</p></article><article><p className="eyebrow">2020</p><h2>Bachelor of Arts</h2><p>The American College, Madurai</p></article></div></section>}

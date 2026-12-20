@@ -1,0 +1,41 @@
+{
+  "eyebrow": "SOFTWARE ENGINEER / FULL-STACK / GENAI",
+  "heading": "I build software that works",
+  "headingAccent": "in production.",
+  "description": "Karthick B is a Software Engineer with 3+ years of production experience across React.js, React Native, Node.js, MongoDB and Generative AI.",
+  "primaryCTA": {
+    "label": "Download resume",
+    "href": "/karthick_softwareENG.pdf"
+  },
+  "secondaryCTA": {
+    "label": "Explore experience",
+    "href": "#zespol"
+  },
+  "trustedBy": "Core stack",
+  "trustItems": [
+    "React",
+    "Node.js",
+    "Mobile",
+    "GenAI"
+  ],
+  "image": "/assets/images/t001-nova/t001-nova-hero.webp",
+  "imageAlt": "Software development workspace",
+  "stats": [
+    {
+      "value": "3+",
+      "label": "Years of experience"
+    },
+    {
+      "value": "Web",
+      "label": "Full-stack development"
+    },
+    {
+      "value": "Mobile",
+      "label": "React Native"
+    },
+    {
+      "value": "GenAI",
+      "label": "LLM integrations"
+    }
+  ]
+}

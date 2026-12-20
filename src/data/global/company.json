@@ -1,0 +1,31 @@
+{
+  "fullName": "Karthick B",
+  "name": "Karthick B",
+  "branding": {
+    "icon": "ph-star",
+    "font": "Satoshi",
+    "tagline": "Software Engineer",
+    "logoImage": "",
+    "favicon": "/favicon.svg",
+    "logoSuffix": "Logo"
+  },
+  "address": "Madurai, Tamil Nadu",
+  "zipCode": "",
+  "city": "Madurai",
+  "country": "IN",
+  "geo": { "lat": 9.9252, "lng": 78.1198 },
+  "phone": "+91 70105 08311",
+  "email": "karthick.dev.bs@gmail.com",
+  "hours": "",
+  "nip": "",
+  "krs": "",
+  "regon": "",
+  "siteUrl": "https://karthickb.dev/",
+  "socials": {
+    "facebook": "",
+    "instagram": "",
+    "youtube": "",
+    "twitter": "",
+    "linkedin": "https://linkedin.com/in/karthick-b"
+  }
+}
