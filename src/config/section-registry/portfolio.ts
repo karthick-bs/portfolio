@@ -8,7 +8,7 @@ export const portfolioSections: Record<string, SectionEntry> = {
     defaultVariant: 'bento',
     variants: {
       bento: { component: 'PortfolioBentoBlock', dataKey: 'portfolio' },
-      nova: { label: 'Realizacje z kartami projektów', component: 'ProjectsBlock', dataKey: 'nova-projects' },
+      karthick: { label: 'Realizacje z kartami projektów', component: 'ProjectsBlock', dataKey: 'karthick-projects' },
       carousel: { component: 'PortfolioCarouselBlock', dataKey: 'portfolio' },
       categorized: { component: 'PortfolioCategorizedBlock', dataKey: 'portfolio' },
       marquee: { component: 'PortfolioMarqueeBlock', dataKey: 'portfolio' },

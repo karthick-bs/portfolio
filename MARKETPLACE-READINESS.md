@@ -1,5 +1,5 @@
 ---
-title: Nova marketplace readiness
+title: Karthick marketplace readiness
 template: T001
 status: release-candidate
 date: 2026-09-13
@@ -7,7 +7,7 @@ date: 2026-09-13
 
 # Marketplace readiness
 
-This document describes the preparation status of `T001, Nova` for source template distribution.
+This document describes the preparation status of `T001, Karthick` for source template distribution.
 
 ## Current distribution model
 
@@ -30,7 +30,7 @@ The current release is a free product entry point. It may be used in unlimited p
 ### Stage 3, buyer documentation
 
 - `CUSTOMIZATION.md` explains brand, data, image and token customization.
-- `CONTENT-GUIDE.md` explains how to replace Nova demonstration content.
+- `CONTENT-GUIDE.md` explains how to replace Karthick demonstration content.
 - `DEPLOYMENT.md` explains installation, build and publication.
 - `ASSETS-LICENSES.md` explains responsibility for fonts, photographs, icons and other assets.
 - `CHANGELOG.md` contains the first release candidate entry.
@@ -43,7 +43,7 @@ The current release is a free product entry point. It may be used in unlimited p
 ### Stage 7, QA and source package
 
 - Added `npm run package:marketplace`.
-- The script creates `release/t001-nova.zip` using only files saved in the current commit.
+- The script creates `release/t001-karthick.zip` using only files saved in the current commit.
 - Build, links, images, SEO, section data and Atomic Design checks pass.
 
 ## Skipped stages
@@ -60,4 +60,4 @@ Stage 5, marketplace sales materials, and stage 6, sales channel selection, were
 ## Known release candidate limitations
 
 - The repository still contains the full Starter Kit component library, so it is not a minimal single-page bundle.
-- Full `npm run qa` reports existing contract errors in dev route tests and uncommitted hero component changes. They do not block the Nova build, but they must be resolved before claiming full QA compliance.
+- Full `npm run qa` reports existing contract errors in dev route tests and uncommitted hero component changes. They do not block the Karthick build, but they must be resolved before claiming full QA compliance.

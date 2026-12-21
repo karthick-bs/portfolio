@@ -47,13 +47,13 @@
   },
   "en": {
     "title": "Our services",
-    "description": "Full support for construction, renovation and interior design projects. From an idea, through design, to a finished interior.",
+    "description": "Full support for construction, rekarthicktion and interior design projects. From an idea, through design, to a finished interior.",
     "items": [
       {
         "image": "/assets/placeholders/image-landscape.svg",
         "icon": "house",
-        "title": "Renovation & Finishing",
-        "description": "Complete renovations of apartments and houses, from demolition work to turnkey finishing, on time and within budget.",
+        "title": "Rekarthicktion & Finishing",
+        "description": "Complete rekarthicktions of apartments and houses, from demolition work to turnkey finishing, on time and within budget.",
         "href": "/kontakt/",
         "linkLabel": "Get in touch"
       },

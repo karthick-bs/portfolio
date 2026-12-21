@@ -1,5 +1,5 @@
 ---
-name: Nova, Creative Agency
+name: Karthick, Creative Agency
 colors:
   surface: "#fffdf9"
   surface-dim: "#f4f0e9"
@@ -120,9 +120,9 @@ animations:
   scroll: "scroll 36s linear infinite"
 ---
 
-# Nova, Visual Direction
+# Karthick, Visual Direction
 
-Nova is an elegant template for a creative studio, digital agency or premium brand. The site should feel calm, refined and capable. Clear hierarchy, strong photography and controlled contrast are the priorities.
+Karthick is an elegant template for a creative studio, digital agency or premium brand. The site should feel calm, refined and capable. Clear hierarchy, strong photography and controlled contrast are the priorities.
 
 ## Composition Principles
 
@@ -146,11 +146,11 @@ Nova is an elegant template for a creative studio, digital agency or premium bra
 
 ## Photography
 
-Nova production assets live in `public/assets/images/t001-nova/`. The source reference is kept in Templar documentation and is not used as a production image. Every asset should have alt text, and images must keep the proportions expected by the component.
+Karthick production assets live in `public/assets/images/t001-karthick/`. The source reference is kept in Templar documentation and is not used as a production image. Every asset should have alt text, and images must keep the proportions expected by the component.
 
 ## Main Constraints
 
 - Do not use purple gradients, arbitrary badges or decorative dots.
 - Do not make sections dense with too many cards or evenly repeated columns.
 - Do not add new fonts from a CDN. Use `Outfit` for headings and `Satoshi` for body text.
-- Do not apply colors directly in components. Colors must come from the `nova` profile tokens.
+- Do not apply colors directly in components. Colors must come from the `karthick` profile tokens.

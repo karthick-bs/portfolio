@@ -1,13 +1,13 @@
 ---
-import { getNovaCopy, type NovaLocale } from "@utils/nova-i18n";
+import { getKarthickCopy, type KarthickLocale } from "@utils/karthick-i18n";
 
 interface Props {
 	mobileOnly?: boolean;
-	locale?: NovaLocale;
+	locale?: KarthickLocale;
 }
 
 const { mobileOnly = true, locale = "pl" } = Astro.props;
-const headerData = getNovaCopy(locale).navigation;
+const headerData = getKarthickCopy(locale).navigation;
 ---
 
 <button

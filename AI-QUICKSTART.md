@@ -1,6 +1,6 @@
 # AI Quickstart
 
-Nova is an Astro 7 template with a data-driven homepage, reusable section variants and a documented design system. This guide is the shortest path for an AI coding assistant or a developer using AI tools.
+Karthick is an Astro 7 template with a data-driven homepage, reusable section variants and a documented design system. This guide is the shortest path for an AI coding assistant or a developer using AI tools.
 
 ## Start here
 
@@ -15,12 +15,12 @@ Before editing, inspect the relevant source of truth. Keep changes small and pre
 
 | Task | Edit here | Do not start here |
 | --- | --- | --- |
-| Homepage copy | `src/data/i18n/nova.json` | Astro component markup |
+| Homepage copy | `src/data/i18n/karthick.json` | Astro component markup |
 | Section content | `src/data/sections/*.json` | Hardcoded strings in components |
 | Homepage order | `src/data/pages/index.json` | Route markup |
 | Section variants | `src/config/section-registry/` | A new component without checking the registry |
 | Component paths | `src/config/component-manifest.ts` | Manual dynamic imports |
-| Design tokens | `design/nova.md` | Generated CSS files |
+| Design tokens | `design/karthick.md` | Generated CSS files |
 | Generated theme CSS | `npm run design:sync` | Direct edits to `src/styles/themes.css` |
 | Site URL, locales and build scope | `site.config.mjs` | Scattered environment checks |
 
@@ -38,7 +38,7 @@ Before editing, inspect the relevant source of truth. Keep changes small and pre
 
 ## Avoid these changes
 
-- Do not edit generated theme CSS instead of changing `design/nova.md`.
+- Do not edit generated theme CSS instead of changing `design/karthick.md`.
 - Do not add a new section before checking `src/config/section-registry/` and the component manifest.
 - Do not move content into Astro markup when the existing JSON data model can express it.
 - Do not add a new font from a CDN.
@@ -54,7 +54,7 @@ Change the homepage headline while preserving the existing section structure. Up
 ```
 
 ```text
-Replace the Nova color palette using design/nova.md and the existing token workflow. Do not edit generated CSS directly. Run npm run design:sync and npm run ai:check.
+Replace the Karthick color palette using design/karthick.md and the existing token workflow. Do not edit generated CSS directly. Run npm run design:sync and npm run ai:check.
 ```
 
 ```text

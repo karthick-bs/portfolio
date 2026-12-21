@@ -1,40 +1,33 @@
 {
   "pl": {
     "page": {
-      "title": "Nova, strony internetowe dla ambitnych marek",
+      "title": "Karthick, strony internetowe dla ambitnych marek",
       "description": "Tworzymy nowoczesne strony internetowe, które wzmacniają wizerunek, przyciągają klientów i wspierają rozwój biznesu.",
       "heading": "Nowe możliwości dla ambitnych marek"
-    },
-    "demoBanner": {
-      "label": "Ten template został zaprojektowany i wdrożony przez WebScale.",
-      "downloadLabel": "Pobierz template",
-      "downloadHref": "https://github.com/Wiktorkulas51/template-t001-nova",
-      "customizeLabel": "Zamów customizację",
-      "customizeHref": "https://webscale.pl/?utm_source=nova-demo&utm_medium=banner&utm_campaign=t001-nova-custom"
     },
     "navigation": {
       "menu": [
         {
           "label": "O nas",
-          "href": "#zespol"
+          "href": "/experience/"
         },
         {
           "label": "Usługi",
-          "href": "#uslugi"
+          "href": "/expertise/"
         },
         {
           "label": "Realizacje",
-          "href": "#realizacje"
+          "href": "/work/"
         },
         {
           "label": "Opinie",
-          "href": "#opinie"
+          "href": "/work/"
         }
       ],
       "cta": {
         "label": "Rozpocznij projekt",
         "hoverLabel": "Porozmawiajmy",
-        "href": "#kontakt"
+        "href": "/contact/"
       },
       "aria": {
         "menuOpen": "Otwórz menu nawigacji",
@@ -46,18 +39,18 @@
       "languageLabel": "Wybierz język"
     },
     "sections": {
-      "nova-hero-wireframe": {
+      "karthick-hero-wireframe": {
         "eyebrow": "STRATEGIA / DESIGN / TECHNOLOGIA",
         "heading": "Nowe możliwości dla",
         "headingAccent": "ambitnych marek",
         "description": "Tworzymy nowoczesne strony internetowe, które wzmacniają wizerunek, przyciągają klientów i realnie wspierają rozwój biznesu.",
         "primaryCTA": {
           "label": "Rozpocznij projekt",
-          "href": "#kontakt"
+          "href": "/contact/"
         },
         "secondaryCTA": {
           "label": "Poznaj nas",
-          "href": "#zespol"
+          "href": "/experience/"
         },
         "trustedBy": "Zaufali nam",
         "trustItems": [
@@ -67,7 +60,7 @@
           "NOMA",
           "ASPEKT"
         ],
-        "image": "/assets/images/t001-nova/t001-nova-hero.webp",
+        "image": "/assets/images/t001-karthick/t001-karthick-hero.webp",
         "imageAlt": "Strateg pracujący przy laptopie",
         "stats": [
           {
@@ -88,7 +81,7 @@
           }
         ]
       },
-      "nova-projects": {
+      "karthick-projects": {
         "title": "Pomysły zamieniamy w realne efekty",
         "description": "Łączymy strategiczne myślenie, dopracowany design i nowoczesne technologie, aby tworzyć strony, które nie tylko wyglądają dobrze, ale przede wszystkim działają.",
         "linkLabel": "Zobacz realizacje",
@@ -97,18 +90,18 @@
           {
             "category": "Strony internetowe",
             "title": "Marka premium z nową stroną",
-            "image": "/assets/images/t001-nova/t001-nova-project-laptop.webp",
+            "image": "/assets/images/t001-karthick/t001-karthick-project-laptop.webp",
             "alt": "Laptop z projektem strony internetowej"
           },
           {
             "category": "Wizerunek marki",
             "title": "Nowy wizerunek dla ambitnej marki",
-            "image": "/assets/images/t001-nova/t001-nova-project-building.webp",
+            "image": "/assets/images/t001-karthick/t001-karthick-project-building.webp",
             "alt": "Nowoczesny budynek jako przykład realizacji"
           }
         ]
       },
-      "nova-services": {
+      "karthick-services": {
         "title": "Nasze usługi",
         "description": "Kompleksowe wsparcie na każdym etapie, od koncepcji po wdrożenie i dalszy rozwój.",
         "linkLabel": "Zobacz wszystkie",
@@ -140,11 +133,11 @@
           }
         ]
       },
-      "nova-team": {
+      "karthick-team": {
         "title": "Ludzie, którzy tworzą wartość",
         "description": "Jesteśmy zespołem specjalistów, którzy łączą pasję do technologii z wyczuciem dobrego designu. Każdy projekt dopasowujemy do marki, jej celów i odbiorców.",
-        "image": "/assets/images/t001-nova/t001-nova-about-team.webp",
-        "imageAlt": "Zespół Nova podczas pracy nad projektem",
+        "image": "/assets/images/t001-karthick/t001-karthick-about-team.webp",
+        "imageAlt": "Zespół Karthick podczas pracy nad projektem",
         "checks": [
           "Strategiczne podejście",
           "Indywidualne podejście",
@@ -155,16 +148,16 @@
         "teamAriaLabel": "Nasz zespół",
         "teamAvatars": [
           {
-            "src": "/assets/images/t001-nova/t001-nova-avatar-01@220.webp",
-            "alt": "Członkini zespołu Nova"
+            "src": "/assets/images/t001-karthick/t001-karthick-avatar-01@220.webp",
+            "alt": "Członkini zespołu Karthick"
           },
           {
-            "src": "/assets/images/t001-nova/t001-nova-avatar-02@220.webp",
-            "alt": "Członek zespołu Nova"
+            "src": "/assets/images/t001-karthick/t001-karthick-avatar-02@220.webp",
+            "alt": "Członek zespołu Karthick"
           },
           {
-            "src": "/assets/images/t001-nova/t001-nova-avatar-03@220.webp",
-            "alt": "Członkini zespołu Nova"
+            "src": "/assets/images/t001-karthick/t001-karthick-avatar-03@220.webp",
+            "alt": "Członkini zespołu Karthick"
           }
         ],
         "buttonLabel": "Poznaj zespół",
@@ -244,27 +237,24 @@
       "footerLinks": [
         {
           "label": "O nas",
-          "href": "#zespol"
+          "href": "/experience/"
         },
         {
           "label": "Usługi",
-          "href": "#uslugi"
+          "href": "/expertise/"
         },
         {
           "label": "Realizacje",
-          "href": "#realizacje"
+          "href": "/work/"
         },
         {
           "label": "Opinie",
-          "href": "#opinie"
+          "href": "/work/"
         }
       ],
       "ariaLegal": "Dokumenty prawne",
       "ariaNavigation": "Nawigacja stopki",
       "copyright": "Wszelkie prawa zastrzeżone.",
-      "attributionPrefix": "Projekt i wdrożenie: ",
-      "attributionLinkLabel": "WebScale",
-      "attributionLinkHref": "https://webscale.pl"
     }
   },
   "en": {
@@ -277,19 +267,19 @@
       "menu": [
         {
           "label": "Experience",
-          "href": "#zespol"
+          "href": "/experience/"
         },
         {
           "label": "Expertise",
-          "href": "#services"
+          "href": "/expertise/"
         },
         {
           "label": "Selected work",
-          "href": "#realizacje"
+          "href": "/work/"
         },
         {
           "label": "Career & education",
-          "href": "#faq"
+          "href": "/career/"
         }
       ],
       "cta": {
@@ -307,7 +297,7 @@
       "languageLabel": "Choose language"
     },
     "sections": {
-      "nova-hero-wireframe": {
+      "karthick-hero-wireframe": {
         "eyebrow": "SOFTWARE ENGINEER / FULL-STACK / GENAI",
         "heading": "I build software that works",
         "headingAccent": "in production.",
@@ -348,7 +338,7 @@
           }
         ]
       },
-      "nova-projects": {
+      "karthick-projects": {
         "title": "Production work across platforms",
         "description": "Selected work spanning web applications, React Native mobile apps, real-time systems and Generative AI workflows.",
         "linkLabel": "Selected experience",
@@ -357,62 +347,62 @@
           {
             "category": "AI · Mobile",
             "title": "VSM Empathy One",
-            "image": "/assets/images/t001-nova/t001-nova-project-laptop.webp",
+            "image": "/assets/images/t001-karthick/t001-karthick-project-laptop.webp",
             "alt": "React Native AI training application",
             "description": "Cross-platform React Native simulator with scenario-based decisions, competency tracking, LLM responses, offline synchronization and reusable mobile components."
           },
           {
             "category": "Web · Mobile",
             "title": "Punabrayog",
-            "image": "/assets/images/t001-nova/t001-nova-project-building.webp",
+            "image": "/assets/images/t001-karthick/t001-karthick-project-building.webp",
             "alt": "Waste recycling and reuse platform",
             "description": "Full-stack waste collection, recycling and reuse workflows built across React.js, React Native, Node.js, REST APIs, forms and responsive UI."
           },
           {
             "category": "Insurance · Full-Stack",
             "title": "UNHU",
-            "image": "/assets/images/t001-nova/t001-nova-project-building.webp",
+            "image": "/assets/images/t001-karthick/t001-karthick-project-building.webp",
             "alt": "Insurance claim management platform",
             "description": "Claim submission, verification, processing and status tracking with JWT authentication, role-based access control and modular MongoDB services."
           },
           {
             "category": "Healthcare · Frontend",
             "title": "Book My Scans",
-            "image": "/assets/images/t001-nova/t001-nova-project-laptop.webp",
+            "image": "/assets/images/t001-karthick/t001-karthick-project-laptop.webp",
             "alt": "Healthcare diagnostic booking platform",
             "description": "React.js patient booking and administrative modules with scheduling, diagnostic-center availability and REST API integrations."
           },
           {
             "category": "Analytics · Full-Stack",
             "title": "Gnanmark",
-            "image": "/assets/images/t001-nova/t001-nova-project-laptop.webp",
+            "image": "/assets/images/t001-karthick/t001-karthick-project-laptop.webp",
             "alt": "Business analytics and reporting platform",
             "description": "Sales, staff operations and reporting dashboards using React.js, Node.js, Express.js, MongoDB, Redis caching and cPanel deployments."
           },
           {
             "category": "E-commerce · Next.js",
             "title": "E-commerce & CMS Builder",
-            "image": "/assets/images/t001-nova/t001-nova-project-building.webp",
+            "image": "/assets/images/t001-karthick/t001-karthick-project-building.webp",
             "alt": "E-commerce dashboards and CMS storefront",
             "description": "Admin and seller dashboards, Chart.js analytics, SEO storefronts with Next.js SSR, Socket.io order tracking and REST APIs."
           },
           {
             "category": "Matrimony · Web & Mobile",
             "title": "Kannada Devanga Matrimony",
-            "image": "/assets/images/t001-nova/t001-nova-project-laptop.webp",
+            "image": "/assets/images/t001-karthick/t001-karthick-project-laptop.webp",
             "alt": "Live matrimonial web and mobile platform",
             "description": "Live profile, search, matching and dashboard platform using React, React Native, Node.js, Prisma, MySQL, Kafka, Redis and DigitalOcean."
           },
           {
             "category": "Analytics · Real-Time",
             "title": "Business Analytics & Chat",
-            "image": "/assets/images/t001-nova/t001-nova-project-building.webp",
+            "image": "/assets/images/t001-karthick/t001-karthick-project-building.webp",
             "alt": "Analytics and real-time chat systems",
             "description": "Analytics modules, authentication, CRUD APIs, real-time chat, presence and notifications using Socket.io, JWT, MongoDB and Redis."
           }
         ]
       },
-      "nova-services": {
+      "karthick-services": {
         "title": "Technical expertise",
         "description": "Production technologies and engineering practices used across web, mobile and AI-enabled applications.",
         "linkLabel": "View experience",
@@ -444,7 +434,7 @@
           }
         ]
       },
-      "nova-team": {
+      "karthick-team": {
         "title": "Experience with purpose",
         "description": "Production experience across healthcare, insurance, analytics, e-commerce, waste management and AI-driven workplace training.",
         "image": "/assets/images/mypic.png",
@@ -467,7 +457,7 @@
         "tagline": "Profile",
         "items": [
           {
-            "q": "Software Engineer — Inovatrik Technology",
+            "q": "Software Engineer — Ikarthicktrik Technology",
             "a": "November 2025 to present in Madurai. Full-stack development for Punabrayog, React Native and LLM integration for VSM Empathy One, UNHU insurance claim workflows and Book My Scans."
           },
           {
@@ -531,27 +521,24 @@
       "footerLinks": [
         {
           "label": "Experience",
-          "href": "#zespol"
+          "href": "/experience/"
         },
         {
           "label": "Expertise",
-          "href": "#services"
+          "href": "/expertise/"
         },
         {
           "label": "Selected work",
-          "href": "#realizacje"
+          "href": "/work/"
         },
         {
           "label": "Career & education",
-          "href": "#faq"
+          "href": "/career/"
         }
       ],
       "ariaLegal": "Professional links",
       "ariaNavigation": "Footer navigation",
       "copyright": "© 2026 Karthick B.",
-      "attributionPrefix": "Software Engineer · ",
-      "attributionLinkLabel": "Full-Stack & GenAI",
-      "attributionLinkHref": "mailto:karthick.dev.bs@gmail.com"
     }
   }
 }

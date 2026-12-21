@@ -1,0 +1,12 @@
+{
+  "seo": {
+    "title": "Technical Expertise — Karthick B",
+    "description": "Web, mobile, full-stack and Generative AI expertise."
+  },
+  "heading": "Technical Expertise",
+  "sections": [
+    { "id": "navbar", "variant": "dark" },
+    { "id": "karthickServices", "variant": "default" },
+    { "id": "footer", "variant": "karthick" }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "seo": {
+    "title": "Contact — Karthick B",
+    "description": "Contact Karthick B for software engineering opportunities."
+  },
+  "heading": "Contact",
+  "sections": [
+    { "id": "navbar", "variant": "dark" },
+    { "id": "footer", "variant": "karthick" }
+  ]
+}

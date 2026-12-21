@@ -2,9 +2,9 @@
 // Edit THIS file when changing domain.
 // Environment domain used during build.
 export const SITE_URL = 'https://karthickb.dev/';
-export const ACTIVE_TEMPLATE = 'nova';
+export const ACTIVE_TEMPLATE = 'karthick';
 
-// Nova currently ships English and Polish routes. SITE_LOCALE selects the
+// Karthick currently ships English and Polish routes. SITE_LOCALE selects the
 // default locale for shared pages; the homepage language switcher remains active.
 export const SITE_LOCALE = 'en';
 

@@ -1,6 +1,6 @@
-# Nova, content guide
+# Karthick, content guide
 
-Nova is a one-page creative agency template. The default copy is demonstration content and must be replaced before production use.
+Karthick is a one-page creative agency template. The default copy is demonstration content and must be replaced before production use.
 
 ## Content rules
 
@@ -20,6 +20,6 @@ The section order is defined in `src/data/pages/index.json`.
 
 ## Language versions
 
-Nova includes Polish and English copy. Update both language objects in `src/data/i18n/nova.json` when changing the homepage.
+Karthick includes Polish and English copy. Update both language objects in `src/data/i18n/karthick.json` when changing the homepage.
 
 Before publishing, confirm that both versions contain equivalent information and working links.

@@ -5,18 +5,18 @@
  * Plik importowany w global.css zaraz po themes.css.
  */
 
-/* Nova uses the generated heading token. Tailwind's default font utility is
+/* Karthick uses the generated heading token. Tailwind's default font utility is
  * compiled from the starter fallback, so the template scope must point it
  * back to the active design token. */
-[data-theme="nova"] .font-heading,
-[data-theme="nova"] .ui-type-heading-section-xl,
-[data-theme="nova"] .ui-type-heading-section-lg,
-[data-theme="nova"] .ui-type-heading-feature-md,
-[data-theme="nova"] .ui-type-heading-hero,
-[data-theme="nova"] .ui-type-section-title,
-[data-theme="nova"] .ui-type-section-subtitle,
-[data-theme="nova"] .ui-type-feature-title,
-[data-theme="nova"] .ui-type-nav-link,
-[data-theme="nova"] .ui-type-cta-label {
+[data-theme="karthick"] .font-heading,
+[data-theme="karthick"] .ui-type-heading-section-xl,
+[data-theme="karthick"] .ui-type-heading-section-lg,
+[data-theme="karthick"] .ui-type-heading-feature-md,
+[data-theme="karthick"] .ui-type-heading-hero,
+[data-theme="karthick"] .ui-type-section-title,
+[data-theme="karthick"] .ui-type-section-subtitle,
+[data-theme="karthick"] .ui-type-feature-title,
+[data-theme="karthick"] .ui-type-nav-link,
+[data-theme="karthick"] .ui-type-cta-label {
   font-family: var(--font-heading) !important;
 }

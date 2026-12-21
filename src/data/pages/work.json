@@ -1,0 +1,13 @@
+{
+  "seo": {
+    "title": "Selected Work — Karthick B",
+    "description": "Selected web, mobile, analytics and AI projects."
+  },
+  "heading": "Selected Work",
+  "sections": [
+    { "id": "navbar", "variant": "dark" },
+    { "id": "portfolio", "variant": "karthick" },
+    { "id": "testimonials", "variant": "v2" },
+    { "id": "footer", "variant": "karthick" }
+  ]
+}

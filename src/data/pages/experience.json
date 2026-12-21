@@ -1,0 +1,13 @@
+{
+  "seo": {
+    "title": "Experience — Karthick B",
+    "description": "Professional experience and software engineering projects by Karthick B."
+  },
+  "heading": "Professional Experience",
+  "sections": [
+    { "id": "navbar", "variant": "dark" },
+    { "id": "karthickTeam", "variant": "default" },
+    { "id": "faq3", "variant": "default" },
+    { "id": "footer", "variant": "karthick" }
+  ]
+}

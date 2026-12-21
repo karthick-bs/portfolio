@@ -21,10 +21,10 @@ export const aboutSections: Record<string, SectionEntry> = {
     defaultVariant: 'default',
     variants: { default: { component: 'TrustBarBlock', dataKey: 'trust-bar' } },
   },
-  novaTeam: {
-    id: 'novaTeam', label: 'Zespół i wartości', groupId: 'about', hint: 'Sekcja zespołu dla templateu Nova', icon,
+  karthickTeam: {
+    id: 'karthickTeam', label: 'Zespół i wartości', groupId: 'about', hint: 'Sekcja zespołu dla templateu Karthick', icon,
     defaultVariant: 'default',
-    variants: { default: { component: 'TeamBlock', dataKey: 'nova-team' } },
+    variants: { default: { component: 'TeamBlock', dataKey: 'karthick-team' } },
   },
   aboutMarquee: {
     id: 'aboutMarquee', label: 'O nas z marquee', groupId: 'about', hint: 'Split tekstu, zdjęcia i przewijanych pasów', icon,

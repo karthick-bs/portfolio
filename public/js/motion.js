@@ -1,6 +1,6 @@
 (function () {
-  if (window.__novaFadeMotion) return;
-  window.__novaFadeMotion = true;
+  if (window.__karthickFadeMotion) return;
+  window.__karthickFadeMotion = true;
 
   var fadeSelector = '[data-motion="fade"]';
   var viewportSelector = '[data-motion="viewport"]';

@@ -1,0 +1,12 @@
+{
+  "seo": {
+    "title": "Career and Education — Karthick B",
+    "description": "Career history and education of Karthick B."
+  },
+  "heading": "Career and Education",
+  "sections": [
+    { "id": "navbar", "variant": "dark" },
+    { "id": "faq3", "variant": "default" },
+    { "id": "footer", "variant": "karthick" }
+  ]
+}
