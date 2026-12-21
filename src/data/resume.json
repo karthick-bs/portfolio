@@ -1,0 +1,174 @@
+{
+  "name": "Karthick B",
+  "role": "Software Engineer",
+  "focus": "Full-Stack Development — React.js — Node.js — React Native — LLM / GenAI",
+  "contact": [
+    "Madurai, Tamil Nadu",
+    "7010508311",
+    "karthick.dev.bs@gmail.com",
+    "linkedin.com/in/karthick-b"
+  ],
+  "summary": "Software Engineer with 3+ years of production experience building scalable web and mobile applications using JavaScript, Java, Python, React.js, React Native, Node.js, Express.js, MongoDB, and MySQL. Skilled in full-stack feature development, RESTful API design, authentication, real-time systems, and production deployments, with hands-on experience integrating LLMs and Generative AI APIs into production workflows. Delivered end-to-end features across healthcare, insurance, analytics, e-commerce, and other domains with ownership spanning frontend, backend, mobile, AI integration, and cloud.",
+  "experience": [
+    {
+      "title": "Software Engineer",
+      "company": "Inovatrik Technology",
+      "period": "Nov 2025 – Present",
+      "location": "Madurai, India",
+      "projects": [
+        {
+          "name": "Punabrayog – Waste Recycling & Reuse Platform",
+          "role": "Full-Stack Developer",
+          "highlights": [
+            "Developed web and mobile application features for a waste management platform focused on waste collection, recycling, and reuse workflows.",
+            "Built and integrated full-stack features across React.js, React Native, Node.js, and REST APIs to support user, collection, and recycling-related workflows.",
+            "Implemented reusable frontend components, API integrations, form handling, validation, and responsive experiences across web and mobile platforms."
+          ]
+        },
+        {
+          "name": "VSM Empathy One – AI Training Simulation App",
+          "role": "React Native / LLM Integration Developer",
+          "highlights": [
+            "Developed cross-platform React Native interfaces for an AI-driven workplace training simulator with scenario-based decision paths and competency tracking across iOS and Android.",
+            "Integrated LLM and AI APIs for real-time avatar generation, dynamic prompt-driven training workflows, and context-aware responses; implemented asynchronous state management and optimized list rendering for responsive interactions.",
+            "Implemented offline synchronization, API integration, device testing, reusable components, and production-ready mobile workflows."
+          ]
+        },
+        {
+          "name": "UNHU – Insurance Claim Management Platform",
+          "role": "Full-Stack Developer",
+          "highlights": [
+            "Developed end-to-end insurance claim workflows covering submission, verification, processing, and status tracking for policyholders and administrators.",
+            "Implemented JWT authentication and role-based access control (RBAC) using centralized authentication middleware, input validation, and secure REST APIs.",
+            "Designed MongoDB schemas and modular Node.js/Express services using controller, service, validation, and business-logic layers."
+          ]
+        },
+        {
+          "name": "Book My Scans – Healthcare Booking System",
+          "role": "Frontend Developer",
+          "highlights": [
+            "Developed React.js modules for patient booking and administrative workflows with REST API integration for scheduling and diagnostic-center availability.",
+            "Built reusable UI components and responsive dashboard modules for maintainable healthcare booking workflows."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "MERN Stack Developer",
+      "company": "Designosoft",
+      "period": "Apr 2024 – May 2025",
+      "location": "Coimbatore, India",
+      "projects": [
+        {
+          "name": "Gnanmark – Business Analytics Platform",
+          "role": "Full-Stack Developer",
+          "highlights": [
+            "Developed sales, staff operations, reporting, and management dashboards using React.js, Node.js, Express.js, and MongoDB.",
+            "Optimized MongoDB queries and implemented Redis caching for frequently accessed read operations to improve application responsiveness.",
+            "Contributed to API design, database modeling, modular backend architecture, and production releases on cPanel-hosted infrastructure."
+          ]
+        },
+        {
+          "name": "E-commerce & CMS Web Builder",
+          "role": "Full-Stack Developer",
+          "highlights": [
+            "Built Admin and Seller dashboards with Chart.js analytics and developed an SEO-focused buyer storefront using Next.js and server-side rendering (SSR).",
+            "Implemented real-time order tracking and notifications using Socket.io and developed REST APIs for orders, inventory, and CMS workflows."
+          ]
+        },
+        {
+          "name": "Kannada Devanga Matrimony – Live Platform",
+          "role": "Full-Stack Developer",
+          "highlights": [
+            "Developed and released a live matrimonial website and React Native mobile application with profile management, search, matching, and user/admin dashboards.",
+            "Built Node.js REST APIs with Prisma ORM and MySQL; integrated Apache Kafka for event-driven processing and Cron Jobs for scheduled workflows.",
+            "Deployed and maintained the production application on DigitalOcean using Nginx and PM2, with Redis caching for frequently accessed data."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "MERN Stack Developer",
+      "company": "Beleaf Technologies",
+      "period": "Jan 2023 – Mar 2024",
+      "location": "Madurai, India",
+      "projects": [
+        {
+          "name": "Business Analytics Platform",
+          "role": "Full-Stack Developer",
+          "highlights": [
+            "Developed analytics and reporting modules using React.js, Node.js, Express.js, and MongoDB for user and administrative workflows.",
+            "Developed REST APIs for authentication, user management, CRUD operations, and business workflows using modular controller/service architecture.",
+            "Optimized MongoDB access patterns and implemented Redis caching for frequently accessed application data."
+          ]
+        },
+        {
+          "name": "Real-Time Chat & Administration Systems",
+          "role": "Full-Stack Developer",
+          "highlights": [
+            "Developed real-time messaging, online/offline presence, and notification features using Socket.io, MongoDB, and Express.js.",
+            "Implemented JWT-secured REST APIs, input validation, RBAC, and responsive user/admin dashboards."
+          ]
+        }
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "category": "Languages",
+      "items": ["JavaScript (ES6+)", "Java", "Python", "HTML5", "CSS3"]
+    },
+    {
+      "category": "Frontend",
+      "items": ["React.js", "React Native", "Next.js", "Redux Toolkit", "Tailwind CSS", "Bootstrap"]
+    },
+    {
+      "category": "Backend",
+      "items": ["Node.js", "Express.js", "RESTful APIs", "Socket.io", "JWT", "RBAC", "Apache Kafka", "Cron Jobs"]
+    },
+    {
+      "category": "AI / LLM",
+      "items": ["LLM API Integration (OpenAI-compatible)", "Prompt Engineering", "RAG Concepts", "Embeddings", "AI Chatbot Workflows", "LangChain (familiar)"]
+    },
+    {
+      "category": "Database & Caching",
+      "items": ["MongoDB", "MySQL", "Prisma ORM", "Redis"]
+    },
+    {
+      "category": "Architecture",
+      "items": ["Modular Architecture", "API Design", "Database Modeling", "LLD Fundamentals", "SOLID Principles", "Design Patterns"]
+    },
+    {
+      "category": "Testing & Quality",
+      "items": ["API Testing", "Postman", "Debugging", "Code Review", "Reusable Components", "Error Handling"]
+    },
+    {
+      "category": "Cloud & DevOps",
+      "items": ["DigitalOcean", "Nginx", "PM2", "GitHub Actions", "CI/CD", "cPanel", "Apache"]
+    },
+    {
+      "category": "Tools",
+      "items": ["Git", "GitHub", "Postman", "Chart.js", "Multer", "Taiga"]
+    },
+    {
+      "category": "Problem Solving",
+      "items": ["Data Structures & Algorithms Fundamentals", "Complexity Analysis", "Arrays", "Strings", "Hashing", "Two Pointers", "Sliding Window"]
+    }
+  ],
+  "education": [
+    {
+      "degree": "Master of Computer Applications (MCA) — Specialization in Generative AI",
+      "period": "2026 – Present",
+      "institution": "SRM Institute of Science and Technology, Chennai, India"
+    },
+    {
+      "degree": "Bachelor of Arts",
+      "period": "2020",
+      "institution": "The American College, Madurai, Tamil Nadu, India"
+    }
+  ],
+  "certifications": [
+    "MERN Stack Development – Beleaf Technologies, Madurai (2023)",
+    "Diploma in Computer Applications (DCA) – SSL Computer Center"
+  ]
+}

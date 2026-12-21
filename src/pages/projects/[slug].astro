@@ -1,0 +1,20 @@
+---
+import ProjectInsightPage from "@components/ProjectInsightPage.astro";
+import copy from "@data/i18n/karthick.json";
+
+export function getStaticPaths() {
+  const projects = copy.en.sections["karthick-projects"].items;
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+---
+
+<ProjectInsightPage project={project}>
+  <h1 slot="page-heading" class="mb-6 max-w-3xl text-4xl font-bold leading-tight tracking-tight text-on-surface sm:text-5xl lg:text-6xl">
+    {project.title}
+  </h1>
+</ProjectInsightPage>

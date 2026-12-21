@@ -28,10 +28,5 @@
       { "label": "Cennik", "href": "/cennik/" },
       { "label": "Kontakt", "href": "/kontakt/" }
     ]
-  },
-  "legal": [
-    { "label": "Polityka Prywatności", "href": "/polityka-prywatnosci/" },
-    { "label": "Regulamin", "href": "/regulamin/" },
-    { "label": "Cookies", "href": "/cookies/" }
-  ]
+  }
 }

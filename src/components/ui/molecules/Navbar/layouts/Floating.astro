@@ -3,7 +3,6 @@ import Logo from "@components/ui/atoms/Logo.astro";
 import MenuToggle from "@components/ui/molecules/Navbar/shared/MenuToggle.astro";
 import LanguageSwitch from "@components/ui/molecules/Navbar/shared/LanguageSwitch.astro";
 import type { NavTheme } from "@components/ui/molecules/Navbar/shared/nav-theme-classes";
-import { formatInternalLink } from "@utils/url";
 import { getKarthickCopy, getKarthickNavigationPath, type KarthickLocale } from "@utils/karthick-i18n";
 
 export interface Props {
@@ -13,6 +12,9 @@ export interface Props {
 
 const { theme = "light", locale = "pl" } = Astro.props;
 const headerData = getKarthickCopy(locale).navigation;
+const resumeDownload = headerData.cta.label.toLowerCase().includes("download") && headerData.cta.href.endsWith(".pdf")
+	? "Karthick-B-Software-Engineer-Resume.pdf"
+	: undefined;
 
 // Why: floating navbar has two visual states. It's at the top of the page
 // with a transparent overlay embedded in the hero (absolute), and it goes on the scroll
@@ -70,7 +72,7 @@ const fixedShellClass = isDark
 				<!-- Dlaczego: globalny wzorzec przycisku (ui-button ui-button-primary ui-nav-cta)
          instead of raw classes. Gives consistent hover (text swap + color slide) and dimensions
 				     z core.css. Wzorzec z NavbarMainCentered (layout Centered). -->
-				<a href={formatInternalLink(headerData.cta.href)} class="ui-button ui-button-primary ui-nav-cta hidden sm:flex">
+				<a href={getKarthickNavigationPath(headerData.cta.href, locale)} download={resumeDownload} class="ui-button ui-button-primary ui-nav-cta hidden sm:flex">
 					<span class="ui-button-text-wrap">
 						<span class="ui-button-text-default">{headerData.cta.label}</span>
 						<span class="ui-button-text-hover">{headerData.cta.hoverLabel}</span>
@@ -108,7 +110,7 @@ const fixedShellClass = isDark
 
 			<div class="relative z-[1010] flex shrink-0 items-center gap-2 sm:gap-3">
 				<LanguageSwitch locale={locale} />
-				<a href={formatInternalLink(headerData.cta.href)} class="ui-button ui-button-primary ui-nav-cta hidden sm:flex">
+				<a href={getKarthickNavigationPath(headerData.cta.href, locale)} download={resumeDownload} class="ui-button ui-button-primary ui-nav-cta hidden sm:flex">
 					<span class="ui-button-text-wrap">
 						<span class="ui-button-text-default">{headerData.cta.label}</span>
 						<span class="ui-button-text-hover">{headerData.cta.hoverLabel}</span>

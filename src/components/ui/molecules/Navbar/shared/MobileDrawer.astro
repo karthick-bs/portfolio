@@ -10,6 +10,9 @@ interface Props {
 
 const { drawerMode = "mobile", locale = "pl" } = Astro.props;
 const headerData = getKarthickCopy(locale).navigation;
+const resumeDownload = headerData.cta.label.toLowerCase().includes("download") && headerData.cta.href.endsWith(".pdf")
+	? "Karthick-B-Software-Engineer-Resume.pdf"
+	: undefined;
 const rootVisibility = drawerMode === "mobile" ? "lg:hidden" : "";
 const socialLinks = getNavDrawerSocialLinks();
 
@@ -155,6 +158,7 @@ function subId(index: number): string {
 					<div class="ui-nav-drawer__item" style={`--stagger: ${menu.length}`}>
 						<a
 							href={getKarthickNavigationPath(headerData.cta.href, locale)}
+							download={resumeDownload}
 							class="ui-nav-drawer__cta"
 							data-navbar-close
 						>

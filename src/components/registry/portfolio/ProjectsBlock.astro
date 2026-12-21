@@ -6,16 +6,20 @@ import Text from "@components/ui/atoms/Text.astro";
 import SmartImage from "@components/ui/atoms/SmartImage.astro";
 import jsonData from "@data/sections/karthick-projects.json";
 import { ACTIVE_TEMPLATE } from "@config/template";
+import { getKarthickNavigationPath, type KarthickLocale } from "@utils/karthick-i18n";
 
-type Project = { category: string; title: string; image: string; alt: string; description?: string };
-interface Props { title?: string; description?: string; linkLabel?: string; linkHref?: string; items?: Project[]; class?: string; }
+type Project = { slug?: string; category: string; title: string; image: string; alt: string; description?: string };
+interface Props { title?: string; description?: string; linkLabel?: string; linkHref?: string; items?: Project[]; locale?: KarthickLocale; headingTag?: "h1" | "h2"; class?: string; }
 const props = Astro.props as Props;
 const fallback = ACTIVE_TEMPLATE === "karthick" ? undefined : jsonData;
 const title = props.title ?? fallback?.title;
 const description = props.description ?? fallback?.description;
 const linkLabel = props.linkLabel ?? fallback?.linkLabel;
-const linkHref = props.linkHref ?? fallback?.linkHref;
-const items = props.items ?? fallback?.items ?? [];
+const rawLinkHref = props.linkHref ?? fallback?.linkHref ?? "/";
+const linkHref = ACTIVE_TEMPLATE === "karthick"
+  ? getKarthickNavigationPath(rawLinkHref, props.locale ?? "en")
+  : rawLinkHref;
+const items: Project[] = props.items ?? fallback?.items ?? [];
 ---
 
 <Section id="realizacje" tone="page" class:list={["relative z-[1] -mt-4 rounded-t-[var(--rounded-lg)] pb-16", props.class]}>
@@ -24,7 +28,7 @@ const items = props.items ?? fallback?.items ?? [];
       <div class="section-header">
         <div class="header-left">
           <span>Portfolio Highlights</span>
-          <Heading tag="h2" variant="section-title">{title}</Heading>
+          <Heading tag={props.headingTag ?? "h2"} variant="section-title">{title}</Heading>
           <Text variant="lead">{description}</Text>
         </div>
         {items.length > 1 && (
@@ -54,7 +58,12 @@ const items = props.items ?? fallback?.items ?? [];
               {item.description && (
                 <div class="card-details">
                   <p>{item.description}</p>
-                  <a href={linkHref} class="card-link">{linkLabel} →</a>
+                  <a
+                    href={item.slug
+                      ? getKarthickNavigationPath(`/projects/${item.slug}/`, props.locale ?? "en")
+                      : linkHref}
+                    class="card-link"
+                  >{linkLabel} →</a>
                 </div>
               )}
             </div>
@@ -389,6 +398,10 @@ const items = props.items ?? fallback?.items ?? [];
     .card.active {
       height: 360px;
       flex: none;
+    }
+
+    .card.active .card-details {
+      max-height: 12rem;
     }
   }
 </style>

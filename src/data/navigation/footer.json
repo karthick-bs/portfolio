@@ -24,14 +24,6 @@
         { "label": "Pricing", "href": "/pricing/" },
         { "label": "Blog", "href": "/blog/" }
       ]
-    },
-    {
-      "title": "Important Links",
-      "links": [
-        { "label": "Privacy Policy", "href": "/privacy-policy/" },
-        { "label": "Terms of Service", "href": "/terms/" },
-        { "label": "Cookies", "href": "/cookies/" }
-      ]
     }
   ],
   "newsletter": {
@@ -39,10 +31,5 @@
       "description": "Subscribe to get promotions and news updates.",
       "placeholder": "Your email address",
       "consent": "I agree to the terms and privacy policy."
-  },
-  "legal": [
-    { "label": "Privacy Policy", "href": "/privacy-policy/" },
-    { "label": "Terms of Service", "href": "/terms/" },
-    { "label": "Cookies", "href": "/cookies/" }
-  ]
+  }
 }

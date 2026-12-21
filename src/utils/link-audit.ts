@@ -26,6 +26,7 @@ export function buildRouteMap(): RouteMap {
   const validRoutes = new Set<string>();
 
   validRoutes.add('/');
+  validRoutes.add('/pl');
 
   const pagesDir = path.resolve('src/pages');
   if (fs.existsSync(pagesDir)) {
@@ -56,6 +57,16 @@ export function buildRouteMap(): RouteMap {
       } catch {
         // skip unparseable JSON
       }
+    }
+  }
+
+  const pageDataDir = path.resolve('src/data/pages');
+  if (fs.existsSync(pageDataDir)) {
+    for (const file of fg.sync('*.json', { cwd: pageDataDir })) {
+      const slug = file.replace(/\.json$/, '');
+      if (slug === 'index' || slug === '404' || slug === 'blog') continue;
+      validRoutes.add(`/${slug}`);
+      validRoutes.add(`/pl/${slug}`);
     }
   }
 

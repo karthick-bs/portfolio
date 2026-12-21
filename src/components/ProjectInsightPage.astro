@@ -1,0 +1,74 @@
+---
+import Layout from "@layouts/Layout.astro";
+import Section from "@components/ui/layout/Section.astro";
+import Container from "@components/ui/layout/Container.astro";
+import Heading from "@components/ui/atoms/Heading.astro";
+import Text from "@components/ui/atoms/Text.astro";
+import Button from "@components/ui/atoms/Button.astro";
+import SmartImage from "@components/ui/atoms/SmartImage.astro";
+import { getKarthickNavigationPath } from "@utils/karthick-i18n";
+
+interface Project {
+  slug: string;
+  category: string;
+  title: string;
+  image: string;
+  alt: string;
+  description?: string;
+}
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props as Props;
+const workHref = getKarthickNavigationPath("/work/", "en");
+---
+
+<Layout
+  title={`${project.title} — Project Insight | Karthick B`}
+  description={project.description}
+  navbarVariant="floating"
+  footerVariant="karthick"
+  locale="en"
+  lang="en"
+>
+  <Section id="project-insight" tone="page" class="min-h-screen py-12 sm:py-16 lg:py-20">
+    <Container class="max-w-7xl">
+      <a
+        href={workHref}
+        class="mb-10 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-on-surface transition-colors hover:text-brand-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+      >
+        <span aria-hidden="true">←</span>
+        Back to selected work
+      </a>
+
+      <div class="grid min-w-0 items-center gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
+        <div class="min-w-0">
+          <Text tag="p" variant="accent-label" class="mb-4 font-semibold tracking-[0.16em]">{project.category}</Text>
+          <slot name="page-heading" />
+        </div>
+
+        <figure class="m-0 min-w-0 overflow-hidden rounded-[var(--rounded-lg)] bg-surface shadow-xl">
+          <SmartImage
+            src={project.image}
+            alt={project.alt}
+            width={1200}
+            height={800}
+            loading="eager"
+            class="block aspect-[4/3] w-full object-cover"
+          />
+        </figure>
+      </div>
+
+      <div class="mt-14 grid min-w-0 gap-4 border-t border-on-surface/15 pt-8 sm:mt-20 sm:grid-cols-[minmax(10rem,0.35fr)_minmax(0,1fr)] sm:gap-10">
+        <Heading tag="h2" variant="section-heading-lg">Project insight</Heading>
+        {project.description && <Text variant="body" class="max-w-3xl">{project.description}</Text>}
+      </div>
+
+      <div class="mt-12">
+        <Button href={workHref} variant="outline" size="md">Explore more projects</Button>
+      </div>
+    </Container>
+  </Section>
+</Layout>

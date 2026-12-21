@@ -26,6 +26,10 @@ describe('URL Utilities', () => {
       expect(formatInternalLink('/szukaj?q=test')).toBe('/szukaj/?q=test');
     });
 
+    it('should not add a trailing slash to file links', () => {
+      expect(formatInternalLink('/karthick_softwareENG.pdf')).toBe('/karthick_softwareENG.pdf');
+    });
+
     it('should ignore external links', () => {
       expect(formatInternalLink('https://google.com')).toBe('https://google.com');
       expect(formatInternalLink('mailto:test@example.com')).toBe('mailto:test@example.com');

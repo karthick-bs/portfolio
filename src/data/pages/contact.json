@@ -5,7 +5,7 @@
   },
   "heading": "Contact",
   "sections": [
-    { "id": "navbar", "variant": "dark" },
+    { "id": "navbar", "variant": "floating" },
     { "id": "footer", "variant": "karthick" }
   ]
 }

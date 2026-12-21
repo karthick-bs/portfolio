@@ -5,7 +5,7 @@
   },
   "heading": "Career and Education",
   "sections": [
-    { "id": "navbar", "variant": "dark" },
+    { "id": "navbar", "variant": "floating" },
     { "id": "faq3", "variant": "default" },
     { "id": "footer", "variant": "karthick" }
   ]

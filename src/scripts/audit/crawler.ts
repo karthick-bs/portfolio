@@ -6,7 +6,7 @@ import * as cheerio from 'cheerio';
 import type { PageData, TextSection, CrawlerConfig } from './types.js';
 
 const DEFAULT_CONFIG: CrawlerConfig = {
-  baseUrl: 'http://localhost:4321',
+  baseUrl: 'http://localhost:3000',
   maxPages: 50,
   requestDelay: 100,
   skipPatterns: ['/dev/', '/qa/', '/studio', '/_astro/', '/.netlify/', '/api/'],

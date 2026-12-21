@@ -10,7 +10,7 @@ import { analyzeSiteWide } from './analyzer.js';
 import { saveReports } from './reporter.js';
 import type { AuditReport } from './types.js';
 
-const BASE_URL = 'http://localhost:4321';
+const BASE_URL = 'http://localhost:3000';
 const OUTPUT_DIR = join(process.cwd(), 'audit-reports');
 
 async function main() {

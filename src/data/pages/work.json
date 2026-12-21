@@ -5,7 +5,7 @@
   },
   "heading": "Selected Work",
   "sections": [
-    { "id": "navbar", "variant": "dark" },
+    { "id": "navbar", "variant": "floating" },
     { "id": "portfolio", "variant": "karthick" },
     { "id": "testimonials", "variant": "v2" },
     { "id": "footer", "variant": "karthick" }

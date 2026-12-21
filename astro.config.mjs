@@ -44,6 +44,7 @@ export default defineConfig({
     // imports. awaitWriteFinish waits until the file is unchanged by
     // stabilityThreshold ms (stable write) before reloading the module.
     server: {
+      strictPort: true,
       watch: {
         // Dlaczego usePolling: na Windows chokidar gubi zdarzenia "create" dla
         // nowych plikow (agenci zapisuja szybko partie plikow), przez co Astro
@@ -56,6 +57,9 @@ export default defineConfig({
           stabilityThreshold: 400,
           pollInterval: 50,
         },
+      },
+      preview: {
+        strictPort: true,
       },
     },
     build: {

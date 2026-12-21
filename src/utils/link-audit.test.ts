@@ -162,14 +162,32 @@ describe('link audit', () => {
   });
 
   describe('valid routes', () => {
-    it('accepts a current legal route', () => {
-      const source = '<a href="/cookies/">Cookies</a>';
+    it('accepts routes generated from page data', () => {
+      for (const route of [
+        '/experience',
+        '/expertise',
+        '/work',
+        '/career',
+        '/contact',
+        '/pl',
+        '/pl/experience',
+        '/pl/expertise',
+        '/pl/work',
+        '/pl/career',
+        '/pl/contact',
+      ]) {
+        expect(defaultRoutes.validRoutes.has(route)).toBe(true);
+      }
+    });
+
+    it('accepts a generated work route', () => {
+      const source = '<a href="/work/">Selected work</a>';
       const issues = auditLinks(source, 'src/test.astro', defaultRoutes);
       expect(issues.filter((i) => i.rule === 'broken-route')).toHaveLength(0);
     });
 
-    it('accepts the Polish legal route', () => {
-      const source = '<a href="/pl/polityka-prywatnosci/">Privacy</a>';
+    it('accepts a localized work route', () => {
+      const source = '<a href="/pl/work/">Selected work</a>';
       const issues = auditLinks(source, 'src/test.astro', defaultRoutes);
       expect(issues.filter((i) => i.rule === 'broken-route')).toHaveLength(0);
     });
@@ -296,8 +314,8 @@ describe('link audit', () => {
       const source = `
         <a href="/">Home</a>
         <a href="/pl/">Polish homepage</a>
-        <a href="/cookies/">Cookies</a>
-        <a href="/polityka-prywatnosci/">Privacy</a>
+        <a href="/work/">Selected work</a>
+        <a href="/pl/work/">Polish selected work</a>
         <a href="https://webscale.pl" target="_blank">WebScale</a>
         <a href="mailto:biuro@example.com">Email</a>
         <a href="tel:+48123456789">Phone</a>
@@ -310,8 +328,8 @@ describe('link audit', () => {
       const source = `
         <a href="/">Home</a>
         <a href="/pl/">Polish homepage</a>
-        <a href="/cookies/">Cookies</a>
-        <a href="/polityka-prywatnosci/">Privacy</a>
+        <a href="/work/">Selected work</a>
+        <a href="/pl/work/">Polish selected work</a>
       `;
       const issues = auditLinks(source, 'src/components/Navbar.astro', defaultRoutes);
       expect(issues.filter((i) => i.rule !== 'empty-href')).toHaveLength(0);

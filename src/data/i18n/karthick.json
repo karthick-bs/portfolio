@@ -224,16 +224,7 @@
       "primaryHref": "#kontakt",
       "secondaryLabel": "Poznaj ofertę",
       "secondaryHref": "#uslugi",
-      "legalLinks": [
-        {
-          "label": "Polityka prywatności",
-          "href": "/polityka-prywatnosci/"
-        },
-        {
-          "label": "Cookies",
-          "href": "/cookies/"
-        }
-      ],
+      "legalLinks": [],
       "footerLinks": [
         {
           "label": "O nas",
@@ -254,7 +245,7 @@
       ],
       "ariaLegal": "Dokumenty prawne",
       "ariaNavigation": "Nawigacja stopki",
-      "copyright": "Wszelkie prawa zastrzeżone.",
+      "copyright": "Wszelkie prawa zastrzeżone."
     }
   },
   "en": {
@@ -308,7 +299,7 @@
         },
         "secondaryCTA": {
           "label": "View resume",
-          "href": "/karthick_softwareENG.pdf"
+          "href": "/resume/"
         },
         "trustedBy": "Core stack",
         "trustItems": [
@@ -341,10 +332,11 @@
       "karthick-projects": {
         "title": "Production work across platforms",
         "description": "Selected work spanning web applications, React Native mobile apps, real-time systems and Generative AI workflows.",
-        "linkLabel": "Selected experience",
+        "linkLabel": "Read project insight",
         "linkHref": "#zespol",
         "items": [
           {
+            "slug": "vsm-empathy-one",
             "category": "AI · Mobile",
             "title": "VSM Empathy One",
             "image": "/assets/images/t001-karthick/t001-karthick-project-laptop.webp",
@@ -352,6 +344,7 @@
             "description": "Cross-platform React Native simulator with scenario-based decisions, competency tracking, LLM responses, offline synchronization and reusable mobile components."
           },
           {
+            "slug": "punabrayog",
             "category": "Web · Mobile",
             "title": "Punabrayog",
             "image": "/assets/images/t001-karthick/t001-karthick-project-building.webp",
@@ -359,6 +352,7 @@
             "description": "Full-stack waste collection, recycling and reuse workflows built across React.js, React Native, Node.js, REST APIs, forms and responsive UI."
           },
           {
+            "slug": "unhu",
             "category": "Insurance · Full-Stack",
             "title": "UNHU",
             "image": "/assets/images/t001-karthick/t001-karthick-project-building.webp",
@@ -366,6 +360,7 @@
             "description": "Claim submission, verification, processing and status tracking with JWT authentication, role-based access control and modular MongoDB services."
           },
           {
+            "slug": "book-my-scans",
             "category": "Healthcare · Frontend",
             "title": "Book My Scans",
             "image": "/assets/images/t001-karthick/t001-karthick-project-laptop.webp",
@@ -373,6 +368,7 @@
             "description": "React.js patient booking and administrative modules with scheduling, diagnostic-center availability and REST API integrations."
           },
           {
+            "slug": "gnanmark",
             "category": "Analytics · Full-Stack",
             "title": "Gnanmark",
             "image": "/assets/images/t001-karthick/t001-karthick-project-laptop.webp",
@@ -380,6 +376,7 @@
             "description": "Sales, staff operations and reporting dashboards using React.js, Node.js, Express.js, MongoDB, Redis caching and cPanel deployments."
           },
           {
+            "slug": "ecommerce-cms-builder",
             "category": "E-commerce · Next.js",
             "title": "E-commerce & CMS Builder",
             "image": "/assets/images/t001-karthick/t001-karthick-project-building.webp",
@@ -387,6 +384,7 @@
             "description": "Admin and seller dashboards, Chart.js analytics, SEO storefronts with Next.js SSR, Socket.io order tracking and REST APIs."
           },
           {
+            "slug": "kannada-devanga-matrimony",
             "category": "Matrimony · Web & Mobile",
             "title": "Kannada Devanga Matrimony",
             "image": "/assets/images/t001-karthick/t001-karthick-project-laptop.webp",
@@ -394,6 +392,7 @@
             "description": "Live profile, search, matching and dashboard platform using React, React Native, Node.js, Prisma, MySQL, Kafka, Redis and DigitalOcean."
           },
           {
+            "slug": "business-analytics-chat",
             "category": "Analytics · Real-Time",
             "title": "Business Analytics & Chat",
             "image": "/assets/images/t001-karthick/t001-karthick-project-building.webp",
@@ -509,7 +508,7 @@
       "heading": "Let's build useful software",
       "description": "Connect with Karthick B for full-time software engineering roles, product teams and technical opportunities.",
       "primaryLabel": "View resume",
-      "primaryHref": "/karthick_softwareENG.pdf",
+      "primaryHref": "/resume/",
       "secondaryLabel": "Download resume",
       "secondaryHref": "/karthick_softwareENG.pdf",
       "legalLinks": [
@@ -538,7 +537,7 @@
       ],
       "ariaLegal": "Professional links",
       "ariaNavigation": "Footer navigation",
-      "copyright": "© 2026 Karthick B.",
+      "copyright": "© 2026 Karthick B."
     }
   }
 }

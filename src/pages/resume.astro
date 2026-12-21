@@ -1,0 +1,411 @@
+---
+import Layout from "@layouts/Layout.astro";
+import Section from "@components/ui/layout/Section.astro";
+import Container from "@components/ui/layout/Container.astro";
+import Heading from "@components/ui/atoms/Heading.astro";
+import Text from "@components/ui/atoms/Text.astro";
+import Button from "@components/ui/atoms/Button.astro";
+import resume from "@data/resume.json";
+import { getKarthickNavigationPath } from "@utils/karthick-i18n";
+
+const resumePdf = getKarthickNavigationPath("/karthick_softwareENG.pdf", "en");
+const homeHref = getKarthickNavigationPath("/", "en");
+---
+
+<Layout
+  title="Resume — Karthick B"
+  description="View Karthick B's Software Engineer resume."
+  navbarVariant="floating"
+  footerVariant="karthick"
+  locale="en"
+  lang="en"
+>
+  <Section id="resume" tone="page" class="min-h-screen py-8 sm:py-12 lg:py-16">
+    <Container class="max-w-7xl">
+      <a href={homeHref} class="mb-6 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-on-surface transition-colors hover:text-brand-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent">
+        <span aria-hidden="true">←</span>
+        Back to home
+      </a>
+
+      <header class="resume-banner">
+        <div class="min-w-0">
+          <p class="resume-eyebrow">Resume · Full-stack · Mobile · GenAI</p>
+          <Heading tag="h1" variant="section-title" class="resume-name">{resume.name}</Heading>
+          <p class="resume-role">{resume.role}</p>
+          <p class="resume-focus">{resume.focus}</p>
+        </div>
+        <Button href={resumePdf} download="Karthick-B-Software-Engineer-Resume.pdf" variant="primary" size="md" class="resume-download">
+          Download PDF
+        </Button>
+      </header>
+
+      <div class="resume-contact" aria-label="Contact information">
+        {resume.contact.map((item) => <span class="resume-contact-item">{item}</span>)}
+      </div>
+
+      <div class="resume-layout">
+        <aside class="resume-sidebar">
+          <section class="resume-panel resume-summary">
+            <h2 class="resume-section-title">Professional Summary</h2>
+            <p>{resume.summary}</p>
+          </section>
+
+          <section class="resume-panel resume-skills">
+            <h2 class="resume-section-title">Technical Skills</h2>
+            <div class="resume-skill-list">
+              {resume.skills.map((skill) => (
+                <div class="resume-skill">
+                  <h3>{skill.category}</h3>
+                  <p>{skill.items.join(", ")}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section class="resume-panel">
+            <h2 class="resume-section-title">Education</h2>
+            <div class="resume-detail-list">
+              {resume.education.map((item) => (
+                <article class="resume-detail">
+                  <h3>{item.degree}</h3>
+                  <p class="resume-period">{item.period}</p>
+                  <p>{item.institution}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <section class="resume-panel">
+            <h2 class="resume-section-title">Certifications</h2>
+            <ul class="resume-certifications">
+              {resume.certifications.map((item) => <li>{item}</li>)}
+            </ul>
+          </section>
+        </aside>
+
+        <section class="resume-panel resume-experience">
+          <h2 class="resume-section-title">Professional Experience</h2>
+          <div class="resume-timeline">
+            {resume.experience.map((job) => (
+              <article class="resume-job">
+                <header class="resume-job-header">
+                  <div class="min-w-0">
+                    <h3>{job.title}</h3>
+                    <p class="resume-company">{job.company} · {job.location}</p>
+                  </div>
+                  <span class="resume-period">{job.period}</span>
+                </header>
+                <div class="resume-project-list">
+                  {job.projects.map((project) => (
+                    <section class="resume-project">
+                      <div class="resume-project-heading">
+                        <h4>{project.name}</h4>
+                        <span>{project.role}</span>
+                      </div>
+                      <ul>
+                        {project.highlights.map((highlight) => <li>{highlight}</li>)}
+                      </ul>
+                    </section>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      </div>
+    </Container>
+  </Section>
+</Layout>
+
+<style>
+  .resume-banner {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 1.5rem;
+    overflow: hidden;
+    padding: clamp(1.5rem, 5vw, 3.5rem);
+    border: 1px solid color-mix(in oklab, var(--color-on-surface) 12%, transparent);
+    border-radius: var(--rounded-lg);
+    background:
+      radial-gradient(circle at 90% 15%, color-mix(in oklab, var(--color-brand-accent) 26%, transparent), transparent 18rem),
+      var(--color-surface);
+  }
+
+  .resume-eyebrow {
+    margin: 0 0 1rem;
+    color: var(--color-brand-accent);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .resume-name {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .resume-role {
+    margin: 0.6rem 0 0;
+    font-size: clamp(1.2rem, 2vw, 1.6rem);
+    font-weight: 600;
+  }
+
+  .resume-focus {
+    max-width: 52rem;
+    margin: 1rem 0 0;
+    color: color-mix(in oklab, var(--color-on-surface) 72%, transparent);
+    line-height: 1.7;
+  }
+
+  .resume-download {
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+  }
+
+  .resume-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .resume-contact-item {
+    min-width: 0;
+    padding: 0.6rem 0.85rem;
+    border: 1px solid color-mix(in oklab, var(--color-on-surface) 12%, transparent);
+    border-radius: 999px;
+    background: var(--color-surface);
+    font-size: 0.82rem;
+    overflow-wrap: anywhere;
+  }
+
+  .resume-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+    align-items: start;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .resume-sidebar {
+    display: grid;
+    min-width: 0;
+    gap: 1rem;
+  }
+
+  .resume-panel {
+    min-width: 0;
+    padding: clamp(1.15rem, 2.5vw, 1.75rem);
+    border: 1px solid color-mix(in oklab, var(--color-on-surface) 12%, transparent);
+    border-radius: var(--rounded-lg);
+    background: var(--color-surface);
+  }
+
+  .resume-panel p {
+    margin: 0;
+    color: color-mix(in oklab, var(--color-on-surface) 76%, transparent);
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+  }
+
+  .resume-section-title {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin: 0 0 1.25rem;
+    font-size: clamp(1.1rem, 1.7vw, 1.4rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  .resume-section-title::before {
+    width: 0.55rem;
+    height: 0.55rem;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: var(--color-brand-accent);
+    content: "";
+  }
+
+  .resume-skill-list,
+  .resume-detail-list {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .resume-skill h3,
+  .resume-detail h3 {
+    margin: 0 0 0.3rem;
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+
+  .resume-skill p,
+  .resume-detail p {
+    font-size: 0.82rem;
+  }
+
+  .resume-period {
+    color: var(--color-brand-accent) !important;
+    font-size: 0.78rem !important;
+    font-weight: 700;
+  }
+
+  .resume-certifications {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding-left: 1.15rem;
+    color: color-mix(in oklab, var(--color-on-surface) 76%, transparent);
+    font-size: 0.84rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+
+  .resume-experience {
+    padding-bottom: 0.75rem;
+  }
+
+  .resume-timeline {
+    position: relative;
+    display: grid;
+    gap: 1.5rem;
+    padding-left: 1.25rem;
+  }
+
+  .resume-timeline::before {
+    position: absolute;
+    top: 0.35rem;
+    bottom: 0.5rem;
+    left: 0.22rem;
+    width: 1px;
+    background: color-mix(in oklab, var(--color-brand-accent) 58%, transparent);
+    content: "";
+  }
+
+  .resume-job {
+    position: relative;
+    min-width: 0;
+  }
+
+  .resume-job::before {
+    position: absolute;
+    top: 0.4rem;
+    left: -1.3rem;
+    width: 0.6rem;
+    height: 0.6rem;
+    border: 2px solid var(--color-brand-accent);
+    border-radius: 50%;
+    background: var(--color-surface);
+    content: "";
+  }
+
+  .resume-job-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid color-mix(in oklab, var(--color-on-surface) 12%, transparent);
+  }
+
+  .resume-job-header h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  .resume-company {
+    margin-top: 0.2rem !important;
+    font-size: 0.84rem;
+  }
+
+  .resume-project-list {
+    display: grid;
+  }
+
+  .resume-project {
+    min-width: 0;
+    padding: 1rem 0;
+    border-bottom: 1px solid color-mix(in oklab, var(--color-on-surface) 9%, transparent);
+  }
+
+  .resume-project:last-child {
+    border-bottom: 0;
+  }
+
+  .resume-project-heading {
+    display: grid;
+    gap: 0.25rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .resume-project-heading h4 {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .resume-project-heading span {
+    color: var(--color-brand-accent);
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  .resume-project ul {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding-left: 1.1rem;
+    color: color-mix(in oklab, var(--color-on-surface) 76%, transparent);
+    font-size: 0.83rem;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 64rem) {
+    .resume-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .resume-sidebar {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .resume-summary,
+    .resume-skills {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .resume-banner {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .resume-download {
+      width: 100%;
+    }
+
+    .resume-sidebar {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .resume-summary,
+    .resume-skills {
+      grid-column: auto;
+    }
+
+    .resume-contact-item {
+      width: 100%;
+      border-radius: 0.85rem;
+    }
+  }
+</style>

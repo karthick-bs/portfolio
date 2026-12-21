@@ -7,6 +7,9 @@ import type { PageSection } from "@/types/config";
 import { createSectionDataCache, type SectionJsonModule } from "@utils/section-data";
 import { getKarthickSectionCopy, type KarthickLocale } from "@utils/karthick-i18n";
 import { ACTIVE_TEMPLATE } from "@/config/template";
+import Container from "@components/ui/layout/Container.astro";
+import Section from "@components/ui/layout/Section.astro";
+import Heading from "@components/ui/atoms/Heading.astro";
 
 // Why: PageBuilder renders pages from JSON configs (data-driven).
 // The component never hardcodes the content, only dynamically resolves sections from the config.
@@ -82,6 +85,14 @@ const contentSections = sections
   .map((s) => resolveSection(s))
   .filter(Boolean) as Resolved[];
 ---
+
+{contentSections.length === 0 && heading && (
+  <Section tone="page">
+    <Container>
+      <Heading tag="h1" variant="section-title">{heading}</Heading>
+    </Container>
+  </Section>
+)}
 
 {contentSections.map((r, i) => (
   // Why: On pages without a hero, the first section of content takes over

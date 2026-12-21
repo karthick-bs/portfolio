@@ -5,7 +5,7 @@
   },
   "heading": "Professional Experience",
   "sections": [
-    { "id": "navbar", "variant": "dark" },
+    { "id": "navbar", "variant": "floating" },
     { "id": "karthickTeam", "variant": "default" },
     { "id": "faq3", "variant": "default" },
     { "id": "footer", "variant": "karthick" }

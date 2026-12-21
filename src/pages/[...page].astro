@@ -22,18 +22,24 @@ export async function getStaticPaths() {
     }))
     .filter(({ config }) => config?.enabled !== false)
     .filter(({ config }) => !import.meta.env.PROD || config?.devOnly !== true)
-    .map(({ path }) => {
+    .flatMap(({ path }) => {
       const slug = path.split("/").pop()?.replace(".json", "") || "";
-      return { params: { page: slug === "index" ? undefined : slug } };
+      if (slug === "blog") return [];
+      const page = slug === "index" ? undefined : slug;
+      const routes = [{ params: { page } }];
+      if (ACTIVE_TEMPLATE === "karthick") {
+        routes.push({ params: { page: page ? `pl/${page}` : "pl" } });
+      }
+      return routes;
     })
-    // /blog ma wlasny route (blog/index.astro). Blog.json trafialby tez do catch-all
-    // jako /blog, co przy buildzie sypalo "conflicts with /blog". Wykluczamy ten slug.
-    .filter(({ params }) => params.page !== "blog")
     .filter(({ params }) => !import.meta.env.PROD || isAllowed(params.page ?? "index"));
 }
 
-const { page } = Astro.params;
-const slug = page || "index";
+const routePage = Astro.params.page ?? "";
+const isPolishRoute = routePage === "pl" || routePage.startsWith("pl/");
+const slug = isPolishRoute
+  ? routePage === "pl" ? "index" : routePage.slice(3)
+  : routePage || "index";
 
 const config: PageConfig | undefined = (
   pageModules[`/src/data/pages/${slug}.json`] as { default?: PageConfig } | undefined
@@ -44,7 +50,7 @@ if (!config) {
 }
 
 const { seo, layout: layoutConfig } = config;
-const locale: KarthickLocale = SITE_LOCALE === "en" ? "en" : "pl";
+const locale: KarthickLocale = isPolishRoute ? "pl" : SITE_LOCALE === "en" ? "en" : "pl";
 const karthickPageCopy = ACTIVE_TEMPLATE === "karthick" && slug === "index" ? getKarthickCopy(locale).page : undefined;
 const resolvedTitle = karthickPageCopy?.title ?? seo?.title;
 const resolvedDescription = karthickPageCopy?.description ?? seo?.description;

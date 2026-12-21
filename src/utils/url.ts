@@ -36,7 +36,8 @@ export function formatInternalLink(href: string | null | undefined): string {
     formattedBase = '/' + formattedBase;
   }
 
-  if (!formattedBase.endsWith('/')) {
+  const isFilePath = /\.[a-z0-9]+$/i.test(formattedBase);
+  if (!isFilePath && !formattedBase.endsWith('/')) {
     formattedBase = formattedBase + '/';
   }
 

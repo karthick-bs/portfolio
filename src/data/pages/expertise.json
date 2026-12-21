@@ -5,7 +5,7 @@
   },
   "heading": "Technical Expertise",
   "sections": [
-    { "id": "navbar", "variant": "dark" },
+    { "id": "navbar", "variant": "floating" },
     { "id": "karthickServices", "variant": "default" },
     { "id": "footer", "variant": "karthick" }
   ]

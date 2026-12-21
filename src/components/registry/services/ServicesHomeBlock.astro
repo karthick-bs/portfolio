@@ -5,14 +5,15 @@ import Heading from "@components/ui/atoms/Heading.astro";
 import Text from "@components/ui/atoms/Text.astro";
 import Icon from "@components/ui/atoms/Icon.astro";
 import jsonData from "@data/sections/karthick-services.json";
+import { getKarthickNavigationPath } from "@utils/karthick-i18n";
 
 type Service = { number: string; icon?: string; title: string; description: string };
-interface Props { id?: string; locale?: "en" | "pl"; title?: string; description?: string; linkLabel?: string; linkHref?: string; items?: Service[]; class?: string; }
+interface Props { id?: string; locale?: "en" | "pl"; title?: string; description?: string; linkLabel?: string; linkHref?: string; items?: Service[]; headingTag?: "h1" | "h2"; class?: string; }
 const props = Astro.props as Props;
 const title = props.title ?? jsonData.title;
 const description = props.description ?? jsonData.description;
 const linkLabel = props.linkLabel ?? jsonData.linkLabel;
-const linkHref = props.linkHref ?? jsonData.linkHref;
+const linkHref = getKarthickNavigationPath(props.linkHref ?? jsonData.linkHref, props.locale ?? "en");
 const items = props.items ?? jsonData.items;
 ---
 
@@ -20,7 +21,7 @@ const items = props.items ?? jsonData.items;
   <Container class="w-full max-w-none px-[clamp(1.5rem,5vw,5rem)]">
     <div class="karthick-services-intro">
       <div>
-        <Heading tag="h2" variant="section-title">{title}</Heading>
+        <Heading tag={props.headingTag ?? "h2"} variant="section-title">{title}</Heading>
       </div>
       <div>
         <Text variant="lead">{description}</Text>
@@ -167,7 +168,7 @@ const items = props.items ?? jsonData.items;
     font-size: 0.9375rem;
   }
 
-  @media (min-width: 48rem) and (max-width: 63.99rem) {
+  @media (min-width: 48rem) and (max-width: 79.99rem) {
     .karthick-services-intro {
       grid-template-columns: minmax(0, 1fr) auto;
       align-items: end;
@@ -194,7 +195,7 @@ const items = props.items ?? jsonData.items;
     }
   }
 
-  @media (min-width: 64rem) {
+  @media (min-width: 80rem) {
     .karthick-services-intro {
       grid-template-columns: auto minmax(0, 1fr) auto;
       align-items: end;
