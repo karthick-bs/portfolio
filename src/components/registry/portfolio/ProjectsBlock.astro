@@ -7,7 +7,7 @@ import SmartImage from "@components/ui/atoms/SmartImage.astro";
 import jsonData from "@data/sections/nova-projects.json";
 import { ACTIVE_TEMPLATE } from "@config/template";
 
-type Project = { category: string; title: string; image: string; alt: string };
+type Project = { category: string; title: string; image: string; alt: string; description?: string };
 interface Props { title?: string; description?: string; linkLabel?: string; linkHref?: string; items?: Project[]; class?: string; }
 const props = Astro.props as Props;
 const fallback = ACTIVE_TEMPLATE === "nova" ? undefined : jsonData;
@@ -20,177 +20,375 @@ const items = props.items ?? fallback?.items ?? [];
 
 <Section id="realizacje" tone="page" class:list={["relative z-[1] -mt-4 rounded-t-[var(--rounded-lg)] pb-16", props.class]}>
   <Container class="w-full max-w-none px-[clamp(1.5rem,5vw,5rem)]">
-    <div class="projects-intro">
-      <div>
-        <Heading tag="h2" variant="section-title">{title}</Heading>
+    <div class="portfolio-carousel">
+      <div class="section-header">
+        <div class="header-left">
+          <span>Portfolio Highlights</span>
+          <Heading tag="h2" variant="section-title">{title}</Heading>
+          <Text variant="lead">{description}</Text>
+        </div>
+        {items.length > 1 && (
+          <div class="controls" aria-label="Project carousel controls">
+            <button type="button" class="control-btn" data-project-prev aria-label="Previous project">←</button>
+            <button type="button" class="control-btn" data-project-next aria-label="Next project">→</button>
+          </div>
+        )}
       </div>
-      <div>
-        <Text variant="lead">{description}</Text>
-        <a class="projects-link group" href={linkHref}>
-          <Text tag="span" variant="body" class="transition-transform duration-300 ease-out group-hover:-translate-x-1 motion-reduce:transition-none">{linkLabel}</Text>
-          <span class="inline-flex size-5 items-center justify-center leading-none transition-transform duration-300 ease-out group-hover:translate-x-1 motion-reduce:transition-none" aria-hidden="true">→</span>
-        </a>
-      </div>
-    </div>
 
-    <div class="projects-grid">
-      {items.map((item) => (
-        <a class="project-card__link group" href={linkHref}>
-          <article class="project-card">
-          <figure>
-            <SmartImage src={item.image} alt={item.alt} width={1280} height={800} loading="lazy" class="transition-transform duration-[1200ms] ease-out group-hover:scale-[1.02] motion-reduce:transition-none" />
-            <figcaption class="project-card__overlay">
-              <Heading tag="h3" variant="feature-title" class="project-card__title">{item.title}</Heading>
-              <span class="project-card__arrow overflow-hidden" aria-hidden="true">
-                <span class="relative flex size-5 items-center justify-center leading-none">
-                  <span class="absolute inset-0 flex items-center justify-center leading-none transition-transform duration-300 ease-out group-hover:translate-x-[140%] group-hover:-translate-y-[140%] motion-reduce:transition-none">↗</span>
-                  <span class="absolute inset-0 flex items-center justify-center leading-none -translate-x-[140%] translate-y-[140%] transition-transform duration-300 ease-out group-hover:translate-x-0 group-hover:translate-y-0 motion-reduce:transition-none">↗</span>
-                </span>
-              </span>
-            </figcaption>
-          </figure>
+      <div class="carousel-accordion" data-project-carousel>
+        {items.map((item, index) => (
+          <article class:list={["card", index === 0 && "active"]} data-project-card>
+            <SmartImage
+              src={item.image}
+              alt={item.alt}
+              width={1200}
+              height={800}
+              loading={index === 0 ? "eager" : "lazy"}
+              class="card-bg"
+            />
+            <div class="card-overlay"></div>
+            <span class="card-index">{String(index + 1).padStart(2, "0")}</span>
+            <div class="card-content">
+              <span class="card-tag">{item.category}</span>
+              <Heading tag="h3" variant="feature-title" class="card-title">{item.title}</Heading>
+              {item.description && (
+                <div class="card-details">
+                  <p>{item.description}</p>
+                  <a href={linkHref} class="card-link">{linkLabel} →</a>
+                </div>
+              )}
+            </div>
           </article>
-        </a>
-      ))}
+        ))}
+      </div>
     </div>
   </Container>
 </Section>
 
+<script>
+  document.querySelectorAll<HTMLElement>('[data-project-carousel]').forEach((carousel) => {
+    const root = carousel.closest('.portfolio-carousel');
+    if (!root) return;
+    const cards = Array.from(carousel.querySelectorAll<HTMLElement>('[data-project-card]'));
+    const prev = root.querySelector<HTMLButtonElement>('[data-project-prev]');
+    const next = root.querySelector<HTMLButtonElement>('[data-project-next]');
+    let currentIndex = 0;
+    let autoTimer: number | null = null;
+    const autoDelay = 3500;
+
+    function stopAutoSlide() {
+      if (autoTimer !== null) {
+        window.clearInterval(autoTimer);
+        autoTimer = null;
+      }
+    }
+
+    function setActiveCard(index: number) {
+      if (!cards.length) return;
+      currentIndex = (index + cards.length) % cards.length;
+      cards.forEach((card, cardIndex) => {
+        card.classList.toggle('active', cardIndex === currentIndex);
+      });
+    }
+
+    function nextCard() {
+      setActiveCard(currentIndex + 1);
+    }
+
+    function startAutoSlide() {
+      stopAutoSlide();
+      autoTimer = window.setInterval(nextCard, autoDelay);
+    }
+
+    prev?.addEventListener('click', () => {
+      setActiveCard(currentIndex - 1);
+      startAutoSlide();
+    });
+
+    next?.addEventListener('click', () => {
+      nextCard();
+      startAutoSlide();
+    });
+
+    cards.forEach((card, index) => {
+      card.addEventListener('mouseenter', () => {
+        if (window.innerWidth > 900) {
+          setActiveCard(index);
+          stopAutoSlide();
+        }
+      });
+      card.addEventListener('mouseleave', () => {
+        if (window.innerWidth > 900) startAutoSlide();
+      });
+      card.addEventListener('click', () => {
+        setActiveCard(index);
+        startAutoSlide();
+      });
+    });
+
+    carousel.addEventListener('mouseenter', stopAutoSlide);
+    carousel.addEventListener('mouseleave', startAutoSlide);
+    startAutoSlide();
+  });
+</script>
+
 <style>
-  .projects-intro {
-    display: grid;
-    gap: 1.5rem;
+  .portfolio-carousel {
+    color: #ffffff;
   }
 
-  .projects-intro > div:first-child {
-    min-width: 0;
-  }
-
-  .projects-intro > div:last-child {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1rem;
-    min-width: 0;
-  }
-
-  .projects-intro :global(.ui-type-section-title) {
-    max-width: 37rem;
-  }
-
-  .projects-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    color: var(--color-brand-dark);
-    text-decoration: none;
-  }
-
-  .projects-link:hover,
-  .projects-link:focus-visible {
-    color: var(--color-brand-accent);
-  }
-
-  .projects-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 2rem;
-    margin-top: 2rem;
-  }
-
-  .project-card {
-    min-width: 0;
-  }
-
-  .project-card__link {
-    display: block;
-    color: inherit;
-    text-decoration: none;
-  }
-
-  .project-card__link:focus-visible {
-    outline: 2px solid var(--color-brand-accent);
-    outline-offset: 3px;
-  }
-
-  .project-card figure {
-    position: relative;
-    display: grid;
-    aspect-ratio: 3 / 2;
-    margin: 0;
-    overflow: hidden;
-    place-items: center;
-    border-radius: var(--ui-radius-lg);
-    background: var(--color-surface-container-low);
-  }
-
-  .project-card figure :global(picture),
-  .project-card figure :global(img) {
-    display: block;
-    width: 100%;
-    height: 100%;
-  }
-
-  .project-card figure :global(img) {
-    object-fit: cover;
-  }
-
-  .project-card__overlay {
-    position: absolute;
-    inset: auto 0 0;
+  .section-header {
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
-    gap: 1rem;
-    padding: 1.25rem;
-    background: linear-gradient(180deg, transparent 0%, rgb(0 0 0 / 0.72) 100%);
-    color: var(--color-surface);
+    gap: 1.5rem;
+    margin-bottom: 3rem;
   }
 
-  .project-card__title {
-    max-width: 75%;
+  .header-left {
+    min-width: 0;
+  }
+
+  .header-left > span {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #8b8b9a;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .header-left :global(.ui-type-section-title) {
     margin: 0;
-    color: inherit;
-    text-align: left;
+    max-width: 48rem;
+    color: #ffffff;
+    background: linear-gradient(180deg, #fff 0%, #a5a5b8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
   }
 
-  .project-card__arrow {
-    display: grid;
-    flex: 0 0 auto;
-    width: 2.75rem;
-    height: 2.75rem;
-    place-items: center;
-    border: 1px solid rgb(255 255 255 / 0.45);
-    border-radius: 999px;
-    background: var(--color-brand-accent);
-    color: var(--color-brand-dark);
-    font-family: var(--font-sans);
-    font-size: 1.1rem;
-    line-height: 1;
+  .header-left :global(.ui-type-lead) {
+    max-width: 48rem;
+    margin-top: 0.75rem;
+    color: #7e7e8f;
   }
 
-  @media (min-width: 48rem) {
-    .projects-intro {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 2.75rem;
+  .controls {
+    display: flex;
+    flex-shrink: 0;
+    gap: 0.75rem;
+  }
+
+  .control-btn {
+    display: flex;
+    width: 48px;
+    height: 48px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.03);
+    color: #ffffff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .control-btn:hover {
+    transform: scale(1.05);
+    background: #ffffff;
+    color: #000000;
+  }
+
+  .carousel-accordion {
+    display: flex;
+    gap: 1.25rem;
+    width: 100%;
+    height: 520px;
+  }
+
+  .card {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 28px;
+    background: #111217;
+    cursor: pointer;
+    transition:
+      flex 0.65s cubic-bezier(0.25, 1, 0.5, 1),
+      box-shadow 0.4s ease;
+  }
+
+  .card.active {
+    flex: 3.2;
+    box-shadow:
+      0 20px 50px rgba(0, 0, 0, 0.6),
+      0 0 0 1px rgba(255, 255, 255, 0.2);
+  }
+
+  .card :global(.card-bg) {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition:
+      transform 0.8s cubic-bezier(0.25, 1, 0.5, 1),
+      filter 0.5s ease;
+  }
+
+  .card:not(.active) :global(.card-bg) {
+    filter: brightness(0.65) saturate(0.8);
+  }
+
+  .card.active :global(.card-bg) {
+    transform: scale(1.06);
+    filter: brightness(0.95);
+  }
+
+  .card-overlay {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.1) 0%,
+      rgba(0, 0, 0, 0.25) 45%,
+      rgba(0, 0, 0, 0.92) 100%
+    );
+  }
+
+  .card-index {
+    position: absolute;
+    z-index: 2;
+    top: 1.5rem;
+    left: 1.5rem;
+    padding: 0.4rem 0.85rem;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 99px;
+    background: rgba(0, 0, 0, 0.45);
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.8rem;
+    font-weight: 600;
+    backdrop-filter: blur(12px);
+  }
+
+  .card-content {
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.75rem;
+  }
+
+  .card-tag {
+    margin-bottom: 0.5rem;
+    color: #a5b4fc;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .card :global(.card-title) {
+    margin: 0;
+    color: #ffffff;
+    font-size: 1.4rem;
+    line-height: 1.25;
+    transition: font-size 0.3s ease;
+  }
+
+  .card.active :global(.card-title) {
+    font-size: 1.85rem;
+  }
+
+  .card-details {
+    max-height: 0;
+    margin-top: 0;
+    overflow: hidden;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    opacity: 0;
+    transition:
+      max-height 0.5s ease,
+      opacity 0.4s ease,
+      margin 0.4s ease;
+  }
+
+  .card-details p {
+    margin: 0;
+  }
+
+  .card.active .card-details {
+    max-height: 110px;
+    margin-top: 0.75rem;
+    opacity: 1;
+  }
+
+  .card-link {
+    display: inline-flex;
+    width: fit-content;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .card::after {
+    position: absolute;
+    z-index: 5;
+    bottom: 0;
+    left: 0;
+    width: 0%;
+    height: 3px;
+    background: linear-gradient(90deg, #a5b4fc, #ffffff);
+    content: '';
+  }
+
+  .card.active::after {
+    animation: progress-bar 3.5s linear forwards;
+  }
+
+  .carousel-accordion:hover .card.active::after {
+    animation-play-state: paused;
+  }
+
+  @keyframes progress-bar {
+    from { width: 0%; }
+    to { width: 100%; }
+  }
+
+  @media (max-width: 900px) {
+    .section-header {
+      flex-direction: column;
+      align-items: flex-start;
     }
 
-    .projects-intro > div:last-child {
-      align-self: end;
-      align-items: flex-end;
-      justify-content: flex-end;
-      text-align: right;
+    .carousel-accordion {
+      flex-direction: column;
+      height: auto;
     }
 
-    .projects-grid {
-      grid-template-columns: 1.38fr 1fr;
-      gap: 1.5rem;
-      align-items: stretch;
+    .card {
+      height: 220px;
     }
 
-    .project-card figure {
-      height: clamp(22rem, 34vw, 32rem);
-      aspect-ratio: auto;
+    .card.active {
+      height: 360px;
+      flex: none;
     }
   }
 </style>

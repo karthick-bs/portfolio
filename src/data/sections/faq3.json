@@ -1,22 +1,23 @@
 {
-  "title": "Najczęściej zadawane pytania",
-  "description": "Najważniejsze informacje o współpracy, procesie i efektach, które mogą Państwa interesować przed rozpoczęciem projektu.",
+  "title": "Career and education",
+  "description": "Professional experience and academic qualifications.",
+  "tagline": "Profile",
   "items": [
     {
-      "q": "Ile trwa przygotowanie nowej strony internetowej?",
-      "a": "Standardowy projekt realizujemy zwykle w ciągu 2 do 4 tygodni. Termin zależy od zakresu strony, liczby podstron oraz szybkości przekazania materiałów."
+      "q": "Software Engineer — Inovatrik Technology",
+      "a": "November 2025 to present in Madurai. Full-stack work for Punabrayog, React Native and LLM integration for VSM Empathy One, UNHU insurance claims and Book My Scans."
     },
     {
-      "q": "Czy pomagacie w przygotowaniu treści i zdjęć?",
-      "a": "Tak. Możemy uporządkować istniejące materiały, przygotować strukturę treści oraz wskazać kierunek dla zdjęć i grafik, aby całość była spójna z marką."
+      "q": "MERN Stack Developer — Designosoft",
+      "a": "April 2024 to May 2025 in Coimbatore. Gnanmark analytics, an e-commerce and CMS builder, and Kannada Devanga Matrimony."
     },
     {
-      "q": "Czy strona będzie dobrze działać na telefonie?",
-      "a": "Tak. Projektujemy od początku z myślą o telefonach, tabletach i komputerach. Każdy kluczowy widok sprawdzamy w kilku szerokościach ekranu."
+      "q": "MERN Stack Developer — Beleaf Technologies",
+      "a": "January 2023 to March 2024 in Madurai. Analytics and reporting, REST APIs, real-time chat, presence and notification systems."
     },
     {
-      "q": "Czy po publikacji mogę samodzielnie edytować stronę?",
-      "a": "Tak. Przygotowujemy strukturę tak, aby najważniejsze treści można było później łatwo aktualizować. Po wdrożeniu przekazujemy również krótką instrukcję obsługi."
+      "q": "Education",
+      "a": "Master of Computer Applications with a specialization in Generative AI at SRM Institute of Science and Technology, Chennai, 2026 to present. Bachelor of Arts from The American College, Madurai, 2020."
     }
   ]
 }

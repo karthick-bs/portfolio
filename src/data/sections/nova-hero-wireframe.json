@@ -8,8 +8,8 @@
     "href": "/karthick_softwareENG.pdf"
   },
   "secondaryCTA": {
-    "label": "Explore experience",
-    "href": "#zespol"
+    "label": "View resume",
+    "href": "/karthick_softwareENG.pdf"
   },
   "trustedBy": "Core stack",
   "trustItems": [
@@ -18,8 +18,8 @@
     "Mobile",
     "GenAI"
   ],
-  "image": "/assets/images/t001-nova/t001-nova-hero.webp",
-  "imageAlt": "Software development workspace",
+  "image": "/assets/images/mypic.png",
+  "imageAlt": "Karthick B, Software Engineer",
   "stats": [
     {
       "value": "3+",

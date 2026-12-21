@@ -317,8 +317,8 @@
           "href": "/karthick_softwareENG.pdf"
         },
         "secondaryCTA": {
-          "label": "Explore experience",
-          "href": "#zespol"
+          "label": "View resume",
+          "href": "/karthick_softwareENG.pdf"
         },
         "trustedBy": "Core stack",
         "trustItems": [
@@ -327,8 +327,8 @@
           "Mobile",
           "GenAI"
         ],
-        "image": "/assets/images/t001-nova/t001-nova-hero.webp",
-        "imageAlt": "Software development workspace",
+        "image": "/assets/images/mypic.png",
+        "imageAlt": "Karthick B, Software Engineer",
         "stats": [
           {
             "value": "3+",
@@ -358,13 +358,57 @@
             "category": "AI · Mobile",
             "title": "VSM Empathy One",
             "image": "/assets/images/t001-nova/t001-nova-project-laptop.webp",
-            "alt": "React Native AI training application"
+            "alt": "React Native AI training application",
+            "description": "Cross-platform React Native simulator with scenario-based decisions, competency tracking, LLM responses, offline synchronization and reusable mobile components."
           },
           {
             "category": "Web · Mobile",
             "title": "Punabrayog",
             "image": "/assets/images/t001-nova/t001-nova-project-building.webp",
-            "alt": "Waste recycling and reuse platform"
+            "alt": "Waste recycling and reuse platform",
+            "description": "Full-stack waste collection, recycling and reuse workflows built across React.js, React Native, Node.js, REST APIs, forms and responsive UI."
+          },
+          {
+            "category": "Insurance · Full-Stack",
+            "title": "UNHU",
+            "image": "/assets/images/t001-nova/t001-nova-project-building.webp",
+            "alt": "Insurance claim management platform",
+            "description": "Claim submission, verification, processing and status tracking with JWT authentication, role-based access control and modular MongoDB services."
+          },
+          {
+            "category": "Healthcare · Frontend",
+            "title": "Book My Scans",
+            "image": "/assets/images/t001-nova/t001-nova-project-laptop.webp",
+            "alt": "Healthcare diagnostic booking platform",
+            "description": "React.js patient booking and administrative modules with scheduling, diagnostic-center availability and REST API integrations."
+          },
+          {
+            "category": "Analytics · Full-Stack",
+            "title": "Gnanmark",
+            "image": "/assets/images/t001-nova/t001-nova-project-laptop.webp",
+            "alt": "Business analytics and reporting platform",
+            "description": "Sales, staff operations and reporting dashboards using React.js, Node.js, Express.js, MongoDB, Redis caching and cPanel deployments."
+          },
+          {
+            "category": "E-commerce · Next.js",
+            "title": "E-commerce & CMS Builder",
+            "image": "/assets/images/t001-nova/t001-nova-project-building.webp",
+            "alt": "E-commerce dashboards and CMS storefront",
+            "description": "Admin and seller dashboards, Chart.js analytics, SEO storefronts with Next.js SSR, Socket.io order tracking and REST APIs."
+          },
+          {
+            "category": "Matrimony · Web & Mobile",
+            "title": "Kannada Devanga Matrimony",
+            "image": "/assets/images/t001-nova/t001-nova-project-laptop.webp",
+            "alt": "Live matrimonial web and mobile platform",
+            "description": "Live profile, search, matching and dashboard platform using React, React Native, Node.js, Prisma, MySQL, Kafka, Redis and DigitalOcean."
+          },
+          {
+            "category": "Analytics · Real-Time",
+            "title": "Business Analytics & Chat",
+            "image": "/assets/images/t001-nova/t001-nova-project-building.webp",
+            "alt": "Analytics and real-time chat systems",
+            "description": "Analytics modules, authentication, CRUD APIs, real-time chat, presence and notifications using Socket.io, JWT, MongoDB and Redis."
           }
         ]
       },
@@ -403,8 +447,8 @@
       "nova-team": {
         "title": "Experience with purpose",
         "description": "Production experience across healthcare, insurance, analytics, e-commerce, waste management and AI-driven workplace training.",
-        "image": "/assets/images/t001-nova/t001-nova-project-laptop.webp",
-        "imageAlt": "Software development workspace",
+        "image": "/assets/images/mypic.png",
+        "imageAlt": "Karthick B, Software Engineer",
         "checks": [
           "Full-stack feature ownership",
           "REST APIs and authentication",
@@ -474,8 +518,8 @@
       "eyebrow": "Open to software engineering opportunities",
       "heading": "Let's build useful software",
       "description": "Connect with Karthick B for full-time software engineering roles, product teams and technical opportunities.",
-      "primaryLabel": "Email Karthick",
-      "primaryHref": "mailto:karthick.dev.bs@gmail.com",
+      "primaryLabel": "View resume",
+      "primaryHref": "/karthick_softwareENG.pdf",
       "secondaryLabel": "Download resume",
       "secondaryHref": "/karthick_softwareENG.pdf",
       "legalLinks": [
