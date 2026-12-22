@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unique Portfolio Carousel - Responsive Auto Slide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    html, body {
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: #0b0b0e;
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(1.5rem, 4vw, 4rem) clamp(1rem, 5vw, 5%);
+    }
+
+    /* Header Section */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: clamp(1.5rem, 3vw, 3rem);
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .header-left {
+      flex: 1 1 320px;
+      min-width: 0;
+    }
+
+    .header-left span {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #8b8b9a;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .header-left h2 {
+      font-size: clamp(1.6rem, 4vw, 2.5rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      background: linear-gradient(180deg, #fff 0%, #a5a5b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .header-left p {
+      color: #7e7e8f;
+      max-width: 480px;
+      margin-top: 0.75rem;
+      font-size: clamp(0.85rem, 1.6vw, 0.95rem);
+      line-height: 1.6;
+    }
+
+    .controls {
+      display: flex;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .control-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.03);
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .control-btn:hover {
+      background: #ffffff;
+      color: #000000;
+      transform: scale(1.05);
+    }
+
+    .control-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Expanding Accordion Carousel */
+    .carousel-accordion {
+      display: flex;
+      gap: 1.25rem;
+      height: clamp(420px, 55vh, 520px);
+      width: 100%;
+    }
+
+    .card {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      border-radius: 28px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: flex 0.65s cubic-bezier(0.25, 1, 0.5, 1),
+                  height 0.65s cubic-bezier(0.25, 1, 0.5, 1),
+                  box-shadow 0.4s ease;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .card.active {
+      flex: 3.2;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.2);
+    }
+
+    .card-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1), filter 0.5s ease;
+    }
+
+    .card:not(.active) .card-bg {
+      filter: brightness(0.65) saturate(0.8);
+    }
+
+    .card.active .card-bg {
+      transform: scale(1.06);
+      filter: brightness(0.95);
+    }
+
+    .card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(0,0,0,0.1) 0%,
+        rgba(0,0,0,0.25) 45%,
+        rgba(0,0,0,0.92) 100%
+      );
+      z-index: 1;
+    }
+
+    .card-index {
+      position: absolute;
+      top: 1.25rem;
+      left: 1.25rem;
+      z-index: 2;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.4rem 0.85rem;
+      border-radius: 99px;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .card-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: clamp(1rem, 2vw, 1.75rem);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .card-tag {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: #a5b4fc;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    .card-title {
+      font-size: clamp(1.1rem, 2vw, 1.4rem);
+      font-weight: 600;
+      line-height: 1.25;
+      color: #fff;
+      transition: font-size 0.3s ease;
+    }
+
+    .card.active .card-title {
+      font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+    }
+
+    .card-details {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease, opacity 0.4s ease, margin 0.4s ease;
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .card.active .card-details {
+      max-height: 110px;
+      opacity: 1;
+      margin-top: 0.75rem;
+    }
+
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      width: fit-content;
+      padding-bottom: 3px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    /* Auto progress bar */
+    .card::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #a5b4fc, #ffffff);
+      z-index: 5;
+      transition: width 0.3s ease;
+    }
+
+    .card.active::after {
+      animation: progressBar 3.5s linear forwards;
+    }
+
+    @keyframes progressBar {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+
+    /* Pause progress bar on hover (desktop only) */
+    @media (hover: hover) and (pointer: fine) {
+      .carousel-accordion:hover .card.active::after {
+        animation-play-state: paused;
+      }
+    }
+
+    /* ================= TABLET ================= */
+    @media (max-width: 1024px) {
+      .carousel-accordion {
+        gap: 1rem;
+        height: clamp(380px, 50vh, 460px);
+      }
+      .card {
+        border-radius: 24px;
+      }
+      .card-index {
+        top: 1rem;
+        left: 1rem;
+        font-size: 0.75rem;
+        padding: 0.35rem 0.7rem;
+      }
+    }
+
+    /* ================= MOBILE ================= */
+    @media (max-width: 767px) {
+      body {
+        justify-content: flex-start;
+        padding: 2rem 1.15rem 2.5rem;
+      }
+
+      .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .header-left {
+        flex: none;
+        width: 100%;
+      }
+
+      .header-left p {
+        max-width: 100%;
+      }
+
+      .controls {
+        align-self: flex-end;
+      }
+
+      .control-btn {
+        width: 42px;
+        height: 42px;
+        font-size: 0.9rem;
+      }
+
+      /* Vertical accordion stack on mobile */
+      .carousel-accordion {
+        flex-direction: column;
+        height: auto;
+        gap: 0.85rem;
+      }
+
+      .card {
+        flex: none;
+        height: 82px;
+        border-radius: 20px;
+        transition: height 0.55s cubic-bezier(0.25, 1, 0.5, 1),
+                    box-shadow 0.4s ease;
+      }
+
+      .card.active {
+        flex: none;
+        height: 340px;
+      }
+
+      /* Keep collapsed card text clean */
+      .card:not(.active) .card-content {
+        padding: 1rem 1.15rem;
+      }
+
+      .card:not(.active) .card-tag {
+        margin-bottom: 0.2rem;
+      }
+
+      .card:not(.active) .card-title {
+        font-size: 1.05rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .card.active .card-title {
+        font-size: 1.35rem;
+      }
+
+      .card-index {
+        top: 0.85rem;
+        left: 0.85rem;
+        font-size: 0.7rem;
+        padding: 0.3rem 0.65rem;
+      }
+
+      /* On mobile, place content at bottom cleanly */
+      .card:not(.active) .card-content {
+        top: 0;
+        justify-content: center;
+      }
+
+      .card:not(.active) .card-tag,
+      .card:not(.active) .card-title {
+        margin-left: 3rem;
+      }
+    }
+
+    /* ================= SMALL PHONES ================= */
+    @media (max-width: 420px) {
+      .header-left h2 {
+        font-size: 1.45rem;
+      }
+
+      .card.active {
+        height: 310px;
+      }
+
+      .card-details {
+        font-size: 0.82rem;
+      }
+
+      .card-link {
+        font-size: 0.8rem;
+      }
+
+      .card:not(.active) .card-title {
+        font-size: 0.95rem;
+      }
+
+      .card:not(.active) .card-tag,
+      .card:not(.active) .card-title {
+        margin-left: 2.6rem;
+      }
+    }
+
+    /* Reduce motion for accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      .card,
+      .card-bg,
+      .card-details,
+      .card.active::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="section-header">
+    <div class="header-left">
+      <span>Portfolio Highlights</span>
+      <h2>Selected production work</h2>
+      <p>Project highlights spanning AI-powered mobile applications, full-stack platforms, analytics, e-commerce and real-time systems.</p>
+    </div>
+    <div class="controls">
+      <button class="control-btn" id="prevBtn" aria-label="Previous">&#8592;</button>
+      <button class="control-btn" id="nextBtn" aria-label="Next">&#8594;</button>
+    </div>
+  </div>
+
+  <div class="carousel-accordion" id="carousel">
+
+    <!-- Card 1 -->
+    <div class="card active">
+      <div class="card-bg" style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80')"></div>
+      <div class="card-overlay"></div>
+      <div class="card-index">01</div>
+      <div class="card-content">
+        <span class="card-tag">Analytics</span>
+        <h3 class="card-title">Gnanmark Analytics</h3>
+        <div class="card-details">
+          <p>Real-time data visualization dashboard processing millions of events with predictive AI insights.</p>
+          <a href="#" class="card-link">Explore Case Study →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="card">
+      <div class="card-bg" style="background-image: url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80')"></div>
+      <div class="card-overlay"></div>
+      <div class="card-index">02</div>
+      <div class="card-content">
+        <span class="card-tag">Web · Mobile</span>
+        <h3 class="card-title">Kannada Devanga Matrimony</h3>
+        <div class="card-details">
+          <p>High-conversion matchmaking platform with instant verification, chat, and regional language support.</p>
+          <a href="#" class="card-link">Explore Case Study →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="card">
+      <div class="card-bg" style="background-image: url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80')"></div>
+      <div class="card-overlay"></div>
+      <div class="card-index">03</div>
+      <div class="card-content">
+        <span class="card-tag">Real-Time</span>
+        <h3 class="card-title">Real-Time Chat Engine</h3>
+        <div class="card-details">
+          <p>WebSocket-driven messaging architecture built for low-latency enterprise communication.</p>
+          <a href="#" class="card-link">Explore Case Study →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="card">
+      <div class="card-bg" style="background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80')"></div>
+      <div class="card-overlay"></div>
+      <div class="card-index">04</div>
+      <div class="card-content">
+        <span class="card-tag">Strong Internetowe</span>
+        <h3 class="card-title">Marka premium z nową stroną</h3>
+        <div class="card-details">
+          <p>Complete brand identity and headless e-commerce storefront with 99/100 Lighthouse score.</p>
+          <a href="#" class="card-link">Explore Case Study →</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const cards = document.querySelectorAll('.card');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const carousel = document.getElementById('carousel');
+
+    let currentIndex = 0;
+    const AUTO_DELAY = 3500;
+    let autoTimer = null;
+
+    function setActiveCard(index) {
+      currentIndex = index;
+      cards.forEach((card, i) => {
+        card.classList.toggle('active', i === index);
+        if (i === index) {
+          card.style.animation = 'none';
+          card.offsetHeight; // trigger reflow to restart progress bar
+          card.style.animation = '';
+        }
+      });
+    }
+
+    function nextCard() {
+      setActiveCard((currentIndex + 1) % cards.length);
+    }
+
+    function startAutoSlide() {
+      stopAutoSlide();
+      autoTimer = setInterval(nextCard, AUTO_DELAY);
+    }
+
+    function stopAutoSlide() {
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+      }
+    }
+
+    // Arrow controls
+    nextBtn.addEventListener('click', () => {
+      nextCard();
+      startAutoSlide();
+    });
+
+    prevBtn.addEventListener('click', () => {
+      const prev = (currentIndex - 1 + cards.length) % cards.length;
+      setActiveCard(prev);
+      startAutoSlide();
+    });
+
+    // Pause auto-slide while touching/hovering on desktop
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      carousel.addEventListener('mouseenter', stopAutoSlide);
+      carousel.addEventListener('mouseleave', startAutoSlide);
+
+      cards.forEach((card, index) => {
+        card.addEventListener('mouseenter', () => {
+          setActiveCard(index);
+          stopAutoSlide();
+        });
+      });
+    }
+
+    // Click/tap works everywhere (mobile + desktop)
+    cards.forEach((card, index) => {
+      card.addEventListener('click', () => {
+        setActiveCard(index);
+        startAutoSlide();
+      });
+    });
+
+    // Start auto-slide
+    startAutoSlide();
+  </script>
+</body>
+</html>

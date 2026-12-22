@@ -41,7 +41,13 @@ const items: Project[] = props.items ?? fallback?.items ?? [];
 
       <div class="carousel-accordion" data-project-carousel>
         {items.map((item, index) => (
-          <article class:list={["card", index === 0 && "active"]} data-project-card>
+          <a
+            href={item.slug
+              ? getKarthickNavigationPath(`/projects/${item.slug}/`, props.locale ?? "en")
+              : linkHref}
+            class:list={["card", index === 0 && "active"]}
+            data-project-card
+          >
             <SmartImage
               src={item.image}
               alt={item.alt}
@@ -58,16 +64,11 @@ const items: Project[] = props.items ?? fallback?.items ?? [];
               {item.description && (
                 <div class="card-details">
                   <p>{item.description}</p>
-                  <a
-                    href={item.slug
-                      ? getKarthickNavigationPath(`/projects/${item.slug}/`, props.locale ?? "en")
-                      : linkHref}
-                    class="card-link"
-                  >{linkLabel} →</a>
+                  <span class="card-link">{linkLabel} →</span>
                 </div>
               )}
             </div>
-          </article>
+          </a>
         ))}
       </div>
     </div>
@@ -82,9 +83,9 @@ const items: Project[] = props.items ?? fallback?.items ?? [];
     const prev = root.querySelector<HTMLButtonElement>('[data-project-prev]');
     const next = root.querySelector<HTMLButtonElement>('[data-project-next]');
     let currentIndex = 0;
+    let lastPointerType = '';
     let autoTimer: number | null = null;
     const autoDelay = 3500;
-
     function stopAutoSlide() {
       if (autoTimer !== null) {
         window.clearInterval(autoTimer);
@@ -98,6 +99,14 @@ const items: Project[] = props.items ?? fallback?.items ?? [];
       cards.forEach((card, cardIndex) => {
         card.classList.toggle('active', cardIndex === currentIndex);
       });
+    }
+
+    function replayCardAnimations(index: number, card: HTMLElement) {
+      cards.forEach((item) => item.classList.remove('active'));
+      card.classList.remove('is-hovering');
+      void carousel.offsetWidth;
+      setActiveCard(index);
+      card.classList.add('is-hovering');
     }
 
     function nextCard() {
@@ -120,18 +129,22 @@ const items: Project[] = props.items ?? fallback?.items ?? [];
     });
 
     cards.forEach((card, index) => {
-      card.addEventListener('mouseenter', () => {
-        if (window.innerWidth > 900) {
-          setActiveCard(index);
-          stopAutoSlide();
-        }
+      card.addEventListener('pointerdown', (event) => {
+        lastPointerType = event.pointerType;
       });
-      card.addEventListener('mouseleave', () => {
-        if (window.innerWidth > 900) startAutoSlide();
+      card.addEventListener('pointerenter', (event) => {
+        if (event.pointerType === 'touch') return;
+        replayCardAnimations(index, card);
+        stopAutoSlide();
       });
-      card.addEventListener('click', () => {
+      card.addEventListener('pointerleave', () => {
+        card.classList.remove('is-hovering');
+      });
+      card.addEventListener('click', (event) => {
+        if (lastPointerType !== 'touch' || event.detail === 0 || card.classList.contains('active')) return;
+        event.preventDefault();
         setActiveCard(index);
-        startAutoSlide();
+        stopAutoSlide();
       });
     });
 
@@ -219,6 +232,7 @@ const items: Project[] = props.items ?? fallback?.items ?? [];
 
   .card {
     position: relative;
+    display: block;
     flex: 1;
     min-width: 0;
     overflow: hidden;
@@ -226,9 +240,16 @@ const items: Project[] = props.items ?? fallback?.items ?? [];
     border-radius: 28px;
     background: #111217;
     cursor: pointer;
+    color: inherit;
+    text-decoration: none;
     transition:
       flex 0.65s cubic-bezier(0.25, 1, 0.5, 1),
       box-shadow 0.4s ease;
+  }
+
+  .card:focus-visible {
+    outline: 2px solid #a5b4fc;
+    outline-offset: 4px;
   }
 
   .card.active {
@@ -257,6 +278,21 @@ const items: Project[] = props.items ?? fallback?.items ?? [];
   .card.active :global(.card-bg) {
     transform: scale(1.06);
     filter: brightness(0.95);
+  }
+
+  .card.is-hovering :global(.card-bg) {
+    animation: card-hover-replay 0.7s cubic-bezier(0.25, 1, 0.5, 1) both;
+  }
+
+  @keyframes card-hover-replay {
+    from {
+      transform: scale(1.06);
+      filter: brightness(0.95);
+    }
+    to {
+      transform: scale(1.1);
+      filter: brightness(1.05);
+    }
   }
 
   .card-overlay {
@@ -380,28 +416,121 @@ const items: Project[] = props.items ?? fallback?.items ?? [];
     to { width: 100%; }
   }
 
-  @media (max-width: 900px) {
+  @media (max-width: 1279px) {
     .section-header {
       flex-direction: column;
       align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .controls {
+      align-self: flex-end;
     }
 
     .carousel-accordion {
       flex-direction: column;
+      gap: 0.85rem;
       height: auto;
     }
 
     .card {
-      height: 220px;
+      flex: none;
+      height: 104px;
+      border-radius: 20px;
+      transition:
+        height 0.55s cubic-bezier(0.25, 1, 0.5, 1),
+        box-shadow 0.4s ease;
     }
 
     .card.active {
-      height: 360px;
+      height: clamp(340px, 50vh, 420px);
       flex: none;
     }
 
     .card.active .card-details {
       max-height: 12rem;
+    }
+
+    .card-index {
+      top: 0.85rem;
+      left: 0.85rem;
+      font-size: 0.75rem;
+    }
+
+    .card:not(.active) .card-content {
+      top: 0;
+      justify-content: center;
+      padding: 1rem 1.15rem;
+    }
+
+    .card:not(.active) .card-tag {
+      margin-bottom: 0.2rem;
+    }
+
+    .card:not(.active) .card-tag,
+    .card:not(.active) :global(.card-title) {
+      margin-left: 3.2rem;
+    }
+
+    .card:not(.active) :global(.card-title) {
+      overflow: hidden;
+      font-size: 1rem;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  @media (min-width: 768px) and (max-width: 1279px) {
+    .card:not(.active) .card-index {
+      top: calc(50% - 1.75rem);
+    }
+  }
+
+  @media (max-width: 767px) {
+    .card {
+      height: 82px;
+    }
+
+    .card.active {
+      height: clamp(300px, 42vh, 340px);
+    }
+
+    .card.active :global(.card-title) {
+      font-size: 1.35rem;
+    }
+
+    .card.active .card-details {
+      font-size: 0.85rem;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .card.active {
+      height: 300px;
+    }
+
+    .card:not(.active) .card-tag,
+    .card:not(.active) :global(.card-title) {
+      margin-left: 2.6rem;
+    }
+
+    .card:not(.active) :global(.card-title) {
+      font-size: 0.95rem;
+    }
+
+    .card.active :global(.card-title) {
+      font-size: 1.25rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card,
+    .card :global(.card-bg),
+    .card-details,
+    .card::after {
+      animation: none !important;
+      transition: none !important;
     }
   }
 </style>

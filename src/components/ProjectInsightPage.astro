@@ -15,6 +15,7 @@ interface Project {
   image: string;
   alt: string;
   description?: string;
+  detailDescription?: string;
 }
 
 interface Props {
@@ -61,9 +62,11 @@ const workHref = getKarthickNavigationPath("/work/", "en");
         </figure>
       </div>
 
-      <div class="mt-14 grid min-w-0 gap-4 border-t border-on-surface/15 pt-8 sm:mt-20 sm:grid-cols-[minmax(10rem,0.35fr)_minmax(0,1fr)] sm:gap-10">
-        <Heading tag="h2" variant="section-heading-lg">Project insight</Heading>
-        {project.description && <Text variant="body" class="max-w-3xl">{project.description}</Text>}
+      <div class="mt-14 grid min-w-0 gap-4 border-t border-on-surface/15 pt-8 lg:mt-20 lg:grid-cols-[minmax(23rem,0.55fr)_minmax(0,1fr)] lg:items-start lg:gap-10">
+        <Heading tag="h2" variant="section-heading-lg" class="m-0">Project insight</Heading>
+        {(project.detailDescription || project.description) && (
+          <Text variant="body" class="m-0 max-w-3xl">{project.detailDescription || project.description}</Text>
+        )}
       </div>
 
       <div class="mt-12">

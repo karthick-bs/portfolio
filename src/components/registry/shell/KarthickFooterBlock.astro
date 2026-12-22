@@ -2,6 +2,7 @@
 import Text from "@components/ui/atoms/Text.astro";
 import Button from "@components/ui/atoms/Button.astro";
 import { getKarthickCopy, getKarthickNavigationPath, type KarthickLocale } from "@utils/karthick-i18n";
+import companyData from "@data/global/company.json";
 
 interface Props {
   locale?: KarthickLocale;
@@ -26,6 +27,22 @@ const legalLinks = copy.legalLinks.map((link) => ({ ...link, href: getKarthickNa
       </p>
       <h2 class="m-0 max-w-none text-[clamp(2.5rem,7vw,5.5rem)] leading-[0.95] tracking-[-0.06em] text-brand-light lg:whitespace-nowrap">{copy.heading}</h2>
       <p class="mx-auto mt-6 max-w-xl text-[clamp(1rem,1.5vw,1.2rem)] leading-[1.55] text-brand-light/80">{copy.description}</p>
+      <address class="mx-auto mt-8 flex w-full flex-col items-center gap-2 not-italic sm:flex-row sm:justify-center sm:gap-8">
+        <a
+          href={`tel:${companyData.phone.replace(/\s/g, "")}`}
+          class="inline-flex min-h-11 items-center gap-2 text-sm text-brand-light transition-colors hover:text-brand-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+        >
+          <span class="font-semibold text-brand-accent">{copy.phoneLabel}</span>
+          <span>{companyData.phone}</span>
+        </a>
+        <a
+          href={`mailto:${companyData.email}`}
+          class="inline-flex min-h-11 max-w-full items-center gap-2 break-all text-sm text-brand-light transition-colors hover:text-brand-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+        >
+          <span class="font-semibold text-brand-accent">{copy.emailLabel}</span>
+          <span>{companyData.email}</span>
+        </a>
+      </address>
       <div class="mx-auto mt-10 flex w-full max-w-xs flex-col justify-center gap-3 sm:mt-12 sm:max-w-none sm:flex-row">
         <Button href={getKarthickNavigationPath(copy.primaryHref, locale)} variant="accent" class="min-h-11 w-full sm:w-auto">{copy.primaryLabel}</Button>
         <Button href={getKarthickNavigationPath(copy.secondaryHref, locale)} download="Karthick-B-Software-Engineer-Resume.pdf" variant="outline" class="min-h-11 w-full !border-brand-light/65 !bg-brand-dark/35 !text-brand-light sm:w-auto">{copy.secondaryLabel}</Button>

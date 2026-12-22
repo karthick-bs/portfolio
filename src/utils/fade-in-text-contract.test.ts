@@ -26,12 +26,19 @@ describe('shared motion contract', () => {
 		expect(motion).toContain('data-motion-auto-target');
 		expect(motion).toContain("hasAttribute('data-motion-disabled')");
 
+		expect(motion).toContain("entry.target.removeAttribute('data-motion-visible')");
+		expect(motion).toContain("document.querySelectorAll(fadeSelector)");
+		expect(motion).not.toContain('observer.unobserve(element)');
+
 		expect(styles).toContain('--motion-duration: 1000ms');
 		expect(styles).toContain('--motion-ease: cubic-bezier(0.16, 1, 0.3, 1)');
 		expect(styles).toContain('--motion-stagger: 120ms');
 		expect(styles).toContain('--motion-blur: 3px');
 		expect(styles).toContain('--motion-distance: 0.6rem');
 		expect(styles).toContain('[data-motion-profile="soft"] > *');
+		expect(styles).toContain('@media (max-width: 1023px)');
+		expect(styles).toContain('@media (max-width: 767px)');
+		expect(styles).toContain('--motion-stagger: 60ms');
 		expect(styles).toContain('[data-motion="viewport"]');
 		expect(styles).toContain('filter: blur(var(--motion-blur))');
 		expect(styles).toContain('prefers-reduced-motion: reduce');

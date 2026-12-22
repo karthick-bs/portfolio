@@ -238,12 +238,12 @@ const mainPaddingStyle = fullBleedTop
 			// Why: project data can provide a custom favicon
 			// (company.branding.favicon). Fallback to default favicon set.
 			company.branding.favicon ? (
-				<link rel="icon" type="image/png" href={company.branding.favicon} />
+				<link rel="icon" href={company.branding.favicon} />
 			) : (
 				<>
-					<link rel="icon" type="image/svg+xml" href={publicAsset('/favicon.svg')} />
+					<link rel="icon" type="image/svg+xml" href={publicAsset('/favicon-k.svg')} />
 					<link rel="apple-touch-icon" href={publicAsset('/apple-touch-icon.png')} />
-					<link rel="shortcut icon" href={publicAsset('/favicon.svg')} />
+					<link rel="shortcut icon" href={publicAsset('/favicon-k.svg')} />
 				</>
 			)
 		}

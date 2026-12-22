@@ -29,6 +29,7 @@ for (const filePath of walk(distRoot)) {
   });
 
   updated = updated.replaceAll('href="/favicon.svg"', `href="${prefix}/favicon.svg"`);
+  updated = updated.replaceAll('href="/favicon-k.svg"', `href="${prefix}/favicon-k.svg"`);
   updated = updated.replaceAll('href="/apple-touch-icon.png"', `href="${prefix}/apple-touch-icon.png"`);
   updated = updated.replaceAll('src="/logo.svg"', `src="${prefix}/logo.svg"`);
   if (process.env.PUBLIC_SITE_URL) {

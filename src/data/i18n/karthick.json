@@ -220,6 +220,8 @@
       "eyebrow": "Twoja marka zasługuje na więcej",
       "heading": "Zacznijmy tworzyć razem",
       "description": "Porozmawiajmy o Twoim projekcie i sprawdźmy, jak możemy pomóc w rozwoju Twojej marki.",
+      "phoneLabel": "Telefon",
+      "emailLabel": "E-mail",
       "primaryLabel": "Skontaktuj się",
       "primaryHref": "#kontakt",
       "secondaryLabel": "Poznaj ofertę",
@@ -365,7 +367,8 @@
             "title": "Book My Scans",
             "image": "/assets/images/t001-karthick/t001-karthick-project-laptop.webp",
             "alt": "Healthcare diagnostic booking platform",
-            "description": "React.js patient booking and administrative modules with scheduling, diagnostic-center availability and REST API integrations."
+            "description": "React.js patient booking and administrative modules with scheduling, diagnostic-center availability and REST API integrations.",
+            "detailDescription": "I built a React.js experience for patients to explore diagnostic-center availability and schedule scans, alongside administrative modules for managing booking workflows. REST API integrations connect the patient booking flow with administrative tools, keeping scheduling information clear across both sides of the platform."
           },
           {
             "slug": "gnanmark",
@@ -507,6 +510,8 @@
       "eyebrow": "Open to software engineering opportunities",
       "heading": "Let's build useful software",
       "description": "Connect with Karthick B for full-time software engineering roles, product teams and technical opportunities.",
+      "phoneLabel": "Phone",
+      "emailLabel": "Email",
       "primaryLabel": "View resume",
       "primaryHref": "/resume/",
       "secondaryLabel": "Download resume",

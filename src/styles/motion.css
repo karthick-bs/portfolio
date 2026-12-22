@@ -56,6 +56,38 @@
     --motion-distance: 0.4rem;
   }
 
+  @media (max-width: 1023px) {
+    :root {
+      --motion-duration: 800ms;
+      --motion-stagger: 80ms;
+      --motion-blur: 2px;
+      --motion-distance: 0.45rem;
+    }
+
+    html[data-motion-ready] [data-motion-profile="soft"] > * {
+      --motion-duration: 800ms;
+      --motion-stagger: 80ms;
+      --motion-blur: 2px;
+      --motion-distance: 0.45rem;
+    }
+  }
+
+  @media (max-width: 767px) {
+    :root {
+      --motion-duration: 650ms;
+      --motion-stagger: 60ms;
+      --motion-blur: 1.5px;
+      --motion-distance: 0.35rem;
+    }
+
+    html[data-motion-ready] [data-motion-profile="soft"] > * {
+      --motion-duration: 650ms;
+      --motion-stagger: 60ms;
+      --motion-blur: 1.5px;
+      --motion-distance: 0.35rem;
+    }
+  }
+
   /* Large media surfaces fade without blur to avoid unnecessary GPU work. */
   html[data-motion-ready] [data-motion-media] {
     filter: none;

@@ -31,7 +31,7 @@
   function reveal(element) {
     requestAnimationFrame(function () {
       requestAnimationFrame(function () {
-        element.setAttribute('data-motion-visible', '');
+        if (isInViewport(element)) element.setAttribute('data-motion-visible', '');
       });
     });
   }
@@ -127,7 +127,7 @@
   }
 
   function enqueue(element) {
-    if (element.hasAttribute('data-motion-visible')) return;
+    if (element.hasAttribute('data-motion-visible') || pending.includes(element)) return;
     pending.push(element);
   }
 
@@ -141,8 +141,7 @@
     });
 
     pending.forEach(function (element) {
-      reveal(element);
-      if (observer) observer.unobserve(element);
+      if (isInViewport(element)) reveal(element);
     });
     pending = [];
   }
@@ -153,8 +152,8 @@
   }
 
   function observeTarget(element) {
-    if (isReduced() || !('IntersectionObserver' in window) || isInViewport(element)) {
-      queue(element);
+    if (isReduced() || !('IntersectionObserver' in window)) {
+      element.setAttribute('data-motion-visible', '');
       return;
     }
     observer.observe(element);
@@ -162,6 +161,18 @@
 
   function collectViewportTargets() {
     var targets = [];
+
+    document.querySelectorAll(fadeSelector).forEach(function (element) {
+      prepareTarget(element, 0, false);
+      targets.push(element);
+    });
+
+    document.querySelectorAll(fadeSequenceSelector).forEach(function (sequence) {
+      Array.from(sequence.children).forEach(function (element, index) {
+        prepareTarget(element, index, false);
+        targets.push(element);
+      });
+    });
 
     document.querySelectorAll(viewportSelector).forEach(function (element) {
       prepareTarget(element, 0, false);
@@ -188,22 +199,6 @@
     return targets;
   }
 
-  function revealFadeSequences() {
-    document.querySelectorAll(fadeSelector).forEach(function (element) {
-      markMedia(element);
-      if (isReduced()) element.setAttribute('data-motion-visible', '');
-      else reveal(element);
-    });
-
-    document.querySelectorAll(fadeSequenceSelector).forEach(function (sequence) {
-      Array.from(sequence.children).forEach(function (element, index) {
-        prepareTarget(element, index, false);
-        if (isReduced()) element.setAttribute('data-motion-visible', '');
-        else reveal(element);
-      });
-    });
-  }
-
   function resetObserver() {
     if (observer) observer.disconnect();
     observer = null;
@@ -217,7 +212,6 @@
     resetObserver();
     if (isDisabled()) return;
 
-    revealFadeSequences();
     var targets = collectViewportTargets();
     if (targets.length === 0) return;
 
@@ -228,12 +222,16 @@
 
     observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        if (entry.isIntersecting) queue(entry.target);
+        if (entry.isIntersecting) {
+          queue(entry.target);
+        } else {
+          entry.target.removeAttribute('data-motion-visible');
+          pending = pending.filter(function (element) { return element !== entry.target; });
+        }
       });
     }, { rootMargin: '0px', threshold: 0.15 });
 
     targets.forEach(observeTarget);
-    flushPending();
   }
 
   function scheduleInit() {
