@@ -41,6 +41,15 @@ const homeHref = getKarthickNavigationPath("/", "en");
 
       <div class="resume-contact" aria-label="Contact information">
         {resume.contact.map((item) => <span class="resume-contact-item">{item}</span>)}
+        <a
+          class="resume-contact-item"
+          href={resume.linkedinUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn profile"
+        >
+          {resume.linkedinUrl.replace(/^https?:\/\/(www\.)?/, "")}
+        </a>
       </div>
 
       <div class="resume-layout">
@@ -181,6 +190,21 @@ const homeHref = getKarthickNavigationPath("/", "en");
     background: var(--color-surface);
     font-size: 0.82rem;
     overflow-wrap: anywhere;
+  }
+
+  a.resume-contact-item {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  a.resume-contact-item:hover {
+    color: var(--color-brand-accent);
+  }
+
+  a.resume-contact-item:focus-visible {
+    outline: 2px solid var(--color-brand-accent);
+    outline-offset: 2px;
   }
 
   .resume-layout {
@@ -408,4 +432,5 @@ const homeHref = getKarthickNavigationPath("/", "en");
       border-radius: 0.85rem;
     }
   }
+
 </style>

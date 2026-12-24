@@ -17,6 +17,7 @@ interface Props {
   sections: PageSection[];
   heading?: string;
   locale?: KarthickLocale;
+  isHomepage?: boolean;
 }
 
 // Why: import.meta.glob with eagerly: true loads all JSON at build start,
@@ -26,7 +27,7 @@ const dataModules = import.meta.glob<SectionJsonModule>("/src/data/sections/**/*
 // Why: one helper applies to both the page renderer and the Studio directory.
 const sectionDataCache = createSectionDataCache(dataModules);
 
-const { heading, sections, locale = "pl" } = Astro.props;
+const { heading, sections, locale = "pl", isHomepage = false } = Astro.props;
 
 const hasHeroSection = sections.some((s) => (HERO_SECTION_IDS as readonly string[]).includes(s.id));
 
@@ -71,6 +72,16 @@ function resolveSection(section: PageSection): Resolved | null {
     const localized = getKarthickSectionCopy(locale, variant.dataKey);
     if (localized) props = { ...props, ...localized };
     if (section.id === "karthickServices" && !props.id) props.id = locale === "pl" ? "uslugi" : "services";
+  }
+
+  if (ACTIVE_TEMPLATE === "karthick" && isHomepage) {
+    if (section.id === "hero") {
+      props.primaryCTA = undefined;
+      props.secondaryCTA = undefined;
+    } else if (section.id === "karthickTeam") {
+      props.buttonLabel = undefined;
+      props.buttonHref = undefined;
+    }
   }
 
   return { component: Component, props };

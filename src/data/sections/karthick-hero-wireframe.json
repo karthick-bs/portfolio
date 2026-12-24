@@ -1,8 +1,8 @@
 {
   "eyebrow": "SOFTWARE ENGINEER / FULL-STACK / GENAI",
-  "heading": "I build software that works",
-  "headingAccent": "in production.",
-  "description": "Karthick B is a Software Engineer with 3+ years of production experience across React.js, React Native, Node.js, MongoDB and Generative AI.",
+  "heading": "Building Scalable Software.",
+  "headingAccent": "Engineering Intelligent Experiences.",
+  "description": "Software Engineer with 3+ years of experience building high-performance web and mobile applications. Focused on React ecosystems, scalable backend architectures, and integrating Generative AI into real-world products.",
   "primaryCTA": {
     "label": "Download resume",
     "href": "/karthick_softwareENG.pdf"
@@ -11,12 +11,23 @@
     "label": "View resume",
     "href": "/resume/"
   },
-  "trustedBy": "Core stack",
   "trustItems": [
-    "React",
-    "Node.js",
-    "Mobile",
-    "GenAI"
+    {
+      "label": "FRONTEND",
+      "value": "React"
+    },
+    {
+      "label": "BACKEND",
+      "value": "Node.js"
+    },
+    {
+      "label": "CROSS-PLATFORM",
+      "value": "Mobile"
+    },
+    {
+      "label": "AI FEATURES",
+      "value": "GenAI"
+    }
   ],
   "image": "/assets/images/mypic.png",
   "imageAlt": "Karthick B, Software Engineer",

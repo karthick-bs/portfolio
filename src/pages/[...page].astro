@@ -84,5 +84,5 @@ const footerVariant = footerSection?.variant;
   locale={locale}
   lang={locale}
 >
-  <PageBuilder heading={resolvedHeading} sections={config.sections} locale={locale} />
+  <PageBuilder heading={resolvedHeading} sections={config.sections} locale={locale} isHomepage={slug === "index"} />
 </Layout>

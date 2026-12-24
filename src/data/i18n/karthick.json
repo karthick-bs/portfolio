@@ -40,10 +40,10 @@
     },
     "sections": {
       "karthick-hero-wireframe": {
-        "eyebrow": "STRATEGIA / DESIGN / TECHNOLOGIA",
-        "heading": "Nowe możliwości dla",
-        "headingAccent": "ambitnych marek",
-        "description": "Tworzymy nowoczesne strony internetowe, które wzmacniają wizerunek, przyciągają klientów i realnie wspierają rozwój biznesu.",
+        "eyebrow": "INŻYNIER OPROGRAMOWANIA / FULL-STACK / GENAI",
+        "heading": "Tworzę skalowalne oprogramowanie.",
+        "headingAccent": "Projektuję inteligentne rozwiązania.",
+        "description": "Inżynier oprogramowania z ponad 3-letnim doświadczeniem w tworzeniu wydajnych aplikacji webowych i mobilnych. Specjalizuję się w ekosystemie React, skalowalnych architekturach backendowych oraz wdrażaniu generatywnej AI w rzeczywistych produktach.",
         "primaryCTA": {
           "label": "Rozpocznij projekt",
           "href": "/contact/"
@@ -52,13 +52,23 @@
           "label": "Poznaj nas",
           "href": "/experience/"
         },
-        "trustedBy": "Zaufali nam",
         "trustItems": [
-          "MODO",
-          "LUMI",
-          "KOVO",
-          "NOMA",
-          "ASPEKT"
+          {
+            "label": "FRONTEND",
+            "value": "React"
+          },
+          {
+            "label": "BACKEND",
+            "value": "Node.js"
+          },
+          {
+            "label": "PLATFORMY MOBILNE",
+            "value": "Mobile"
+          },
+          {
+            "label": "FUNKCJE AI",
+            "value": "GenAI"
+          }
         ],
         "image": "/assets/images/t001-karthick/t001-karthick-hero.webp",
         "imageAlt": "Strateg pracujący przy laptopie",
@@ -90,13 +100,13 @@
           {
             "category": "Strony internetowe",
             "title": "Marka premium z nową stroną",
-            "image": "/assets/images/t001-karthick/t001-karthick-project-laptop.webp",
+            "image": "/carousal/AI empathy.png",
             "alt": "Laptop z projektem strony internetowej"
           },
           {
             "category": "Wizerunek marki",
             "title": "Nowy wizerunek dla ambitnej marki",
-            "image": "/assets/images/t001-karthick/t001-karthick-project-building.webp",
+            "image": "/carousal/punaprayog.jpg",
             "alt": "Nowoczesny budynek jako przykład realizacji"
           }
         ]
@@ -292,9 +302,9 @@
     "sections": {
       "karthick-hero-wireframe": {
         "eyebrow": "SOFTWARE ENGINEER / FULL-STACK / GENAI",
-        "heading": "I build software that works",
-        "headingAccent": "in production.",
-        "description": "Karthick B is a Software Engineer with 3+ years of production experience across React.js, React Native, Node.js, MongoDB and Generative AI.",
+        "heading": "Building Scalable Software.",
+        "headingAccent": "Engineering Intelligent Experiences.",
+        "description": "Software Engineer with 3+ years of experience building high-performance web and mobile applications. Focused on React ecosystems, scalable backend architectures, and integrating Generative AI into real-world products.",
         "primaryCTA": {
           "label": "Download resume",
           "href": "/karthick_softwareENG.pdf"
@@ -303,12 +313,23 @@
           "label": "View resume",
           "href": "/resume/"
         },
-        "trustedBy": "Core stack",
         "trustItems": [
-          "React",
-          "Node.js",
-          "Mobile",
-          "GenAI"
+          {
+            "label": "FRONTEND",
+            "value": "React"
+          },
+          {
+            "label": "BACKEND",
+            "value": "Node.js"
+          },
+          {
+            "label": "CROSS-PLATFORM",
+            "value": "Mobile"
+          },
+          {
+            "label": "AI FEATURES",
+            "value": "GenAI"
+          }
         ],
         "image": "/assets/images/mypic.png",
         "imageAlt": "Karthick B, Software Engineer",
@@ -341,31 +362,34 @@
             "slug": "vsm-empathy-one",
             "category": "AI · Mobile",
             "title": "VSM Empathy One",
-            "image": "/assets/images/t001-karthick/t001-karthick-project-laptop.webp",
+            "image": "/carousal/AI empathy.png",
             "alt": "React Native AI training application",
-            "description": "Cross-platform React Native simulator with scenario-based decisions, competency tracking, LLM responses, offline synchronization and reusable mobile components."
+            "description": "Cross-platform React Native simulator with scenario-based decisions, competency tracking, LLM responses, offline synchronization and reusable mobile components.",
+            "detailDescription": "Built cross-platform React Native interfaces for an AI-driven workplace training simulator, supporting scenario-based decision paths and competency tracking on iOS and Android. Integrated LLM APIs for prompt-driven training flows and context-aware responses, with avatar-generation workflows, asynchronous state management, optimized list rendering, and offline synchronization."
           },
           {
             "slug": "punabrayog",
             "category": "Web · Mobile",
             "title": "Punabrayog",
-            "image": "/assets/images/t001-karthick/t001-karthick-project-building.webp",
+            "image": "/carousal/punaprayog.jpg",
             "alt": "Waste recycling and reuse platform",
-            "description": "Full-stack waste collection, recycling and reuse workflows built across React.js, React Native, Node.js, REST APIs, forms and responsive UI."
+            "description": "Full-stack waste collection, recycling and reuse workflows built across React.js, React Native, Node.js, REST APIs, forms and responsive UI.",
+            "detailDescription": "Implemented web and mobile features for waste collection, recycling, and reuse workflows. Connected React.js and React Native interfaces to Node.js REST APIs, building reusable components, validated forms, and responsive experiences for user and collection journeys."
           },
           {
             "slug": "unhu",
             "category": "Insurance · Full-Stack",
             "title": "UNHU",
-            "image": "/assets/images/t001-karthick/t001-karthick-project-building.webp",
+            "image": "/carousal/ecommerce.jpg",
             "alt": "Insurance claim management platform",
-            "description": "Claim submission, verification, processing and status tracking with JWT authentication, role-based access control and modular MongoDB services."
+            "description": "Claim submission, verification, processing and status tracking with JWT authentication, role-based access control and modular MongoDB services.",
+            "detailDescription": "Built end-to-end insurance claim workflows for policyholders and administrators, from submission and verification to processing and status tracking. Added JWT authentication, role-based access control, centralized middleware, and input validation, while structuring Node.js and Express services and MongoDB models into modular controller, service, and business-logic layers."
           },
           {
             "slug": "book-my-scans",
             "category": "Healthcare · Frontend",
             "title": "Book My Scans",
-            "image": "/assets/images/t001-karthick/t001-karthick-project-laptop.webp",
+            "image": "/carousal/Bookmyscan.jpg",
             "alt": "Healthcare diagnostic booking platform",
             "description": "React.js patient booking and administrative modules with scheduling, diagnostic-center availability and REST API integrations.",
             "detailDescription": "I built a React.js experience for patients to explore diagnostic-center availability and schedule scans, alongside administrative modules for managing booking workflows. REST API integrations connect the patient booking flow with administrative tools, keeping scheduling information clear across both sides of the platform."
@@ -374,33 +398,37 @@
             "slug": "gnanmark",
             "category": "Analytics · Full-Stack",
             "title": "Gnanmark",
-            "image": "/assets/images/t001-karthick/t001-karthick-project-laptop.webp",
+            "image": "/carousal/analtyics.png",
             "alt": "Business analytics and reporting platform",
-            "description": "Sales, staff operations and reporting dashboards using React.js, Node.js, Express.js, MongoDB, Redis caching and cPanel deployments."
+            "description": "Sales, staff operations and reporting dashboards using React.js, Node.js, Express.js, MongoDB, Redis caching and cPanel deployments.",
+            "detailDescription": "Developed sales, staff-operations, reporting, and management dashboards using React.js with Node.js, Express.js, and MongoDB. Improved frequently accessed read paths through query optimization and Redis caching, and contributed to API design, data modeling, modular backend architecture, and production releases on cPanel."
           },
           {
             "slug": "ecommerce-cms-builder",
             "category": "E-commerce · Next.js",
             "title": "E-commerce & CMS Builder",
-            "image": "/assets/images/t001-karthick/t001-karthick-project-building.webp",
+            "image": "/carousal/ecommerce.jpg",
             "alt": "E-commerce dashboards and CMS storefront",
-            "description": "Admin and seller dashboards, Chart.js analytics, SEO storefronts with Next.js SSR, Socket.io order tracking and REST APIs."
+            "description": "Admin and seller dashboards, Chart.js analytics, SEO storefronts with Next.js SSR, Socket.io order tracking and REST APIs.",
+            "detailDescription": "Built Admin and Seller dashboards with Chart.js analytics and developed an SEO-focused buyer storefront using Next.js server-side rendering. Implemented real-time order tracking and notifications with Socket.io, plus REST APIs for order, inventory, and CMS workflows."
           },
           {
             "slug": "kannada-devanga-matrimony",
             "category": "Matrimony · Web & Mobile",
             "title": "Kannada Devanga Matrimony",
-            "image": "/assets/images/t001-karthick/t001-karthick-project-laptop.webp",
+            "image": "/carousal/matrimonial.png",
             "alt": "Live matrimonial web and mobile platform",
-            "description": "Live profile, search, matching and dashboard platform using React, React Native, Node.js, Prisma, MySQL, Kafka, Redis and DigitalOcean."
+            "description": "Live profile, search, matching and dashboard platform using React, React Native, Node.js, Prisma, MySQL, Kafka, Redis and DigitalOcean.",
+            "detailDescription": "Developed and released a matrimonial website and React Native mobile application with profile management, search, matching, and user and admin dashboards. Built Node.js REST APIs with Prisma and MySQL, integrated Apache Kafka for event-driven processing and scheduled Cron jobs, and deployed and maintained the application on DigitalOcean with Nginx, PM2, and Redis caching."
           },
           {
             "slug": "business-analytics-chat",
             "category": "Analytics · Real-Time",
             "title": "Business Analytics & Chat",
-            "image": "/assets/images/t001-karthick/t001-karthick-project-building.webp",
+            "image": "/carousal/analtyics.png",
             "alt": "Analytics and real-time chat systems",
-            "description": "Analytics modules, authentication, CRUD APIs, real-time chat, presence and notifications using Socket.io, JWT, MongoDB and Redis."
+            "description": "Analytics modules, authentication, CRUD APIs, real-time chat, presence and notifications using Socket.io, JWT, MongoDB and Redis.",
+            "detailDescription": "Developed analytics and reporting modules alongside REST APIs for authentication, user management, CRUD operations, and business workflows. Added real-time messaging, online and offline presence, and notifications with Socket.io, plus JWT-secured access control and responsive user and admin dashboards; optimized frequently accessed data with MongoDB and Redis."
           }
         ]
       },
@@ -459,7 +487,7 @@
         "tagline": "Profile",
         "items": [
           {
-            "q": "Software Engineer — Ikarthicktrik Technology",
+            "q": "Software Engineer — Inovatrik Technology",
             "a": "November 2025 to present in Madurai. Full-stack development for Punabrayog, React Native and LLM integration for VSM Empathy One, UNHU insurance claim workflows and Book My Scans."
           },
           {
@@ -519,7 +547,7 @@
       "legalLinks": [
         {
           "label": "LinkedIn",
-          "href": "https://linkedin.com/in/karthick-b"
+          "href": "https://www.linkedin.com/in/karthick-b-14070325b"
         }
       ],
       "footerLinks": [
