@@ -44,20 +44,20 @@ const workHref = getKarthickNavigationPath("/work/", "en");
         Back to selected work
       </a>
 
-      <div class="grid min-w-0 items-center gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
+      <div class="grid min-w-0 items-center gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16">
         <div class="min-w-0">
           <Text tag="p" variant="accent-label" class="mb-4 font-semibold tracking-[0.16em]">{project.category}</Text>
           <slot name="page-heading" />
         </div>
 
-        <figure class="m-0 min-w-0 overflow-hidden rounded-[var(--rounded-lg)] bg-surface shadow-xl">
+        <figure class="group m-0 w-full min-w-0 max-w-[34rem] justify-self-end overflow-hidden rounded-[var(--rounded-lg)] bg-surface shadow-xl">
           <SmartImage
             src={project.image}
             alt={project.alt}
             width={1200}
             height={800}
             loading="eager"
-            class="block aspect-[4/3] w-full object-cover"
+            class="block aspect-[4/3] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04] motion-reduce:transition-none"
           />
         </figure>
       </div>

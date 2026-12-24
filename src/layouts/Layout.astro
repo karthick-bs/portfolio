@@ -187,6 +187,7 @@ const mainPaddingStyle = fullBleedTop
 	<html
 		lang={lang}
 	data-theme={theme}
+	data-theme-mode={theme === 'karthick' ? 'light' : undefined}
 	data-lenis={enableLenis ? 'true' : undefined}
 	data-motion-disabled={isComponentThumbnail ? '' : undefined}
 	{...(sectionPattern !== 'off' ? { 'data-section-pattern': sectionPattern } : {})}
@@ -194,6 +195,19 @@ const mainPaddingStyle = fullBleedTop
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		{theme === 'karthick' && clientRuntime && (
+			<script is:inline>
+				(function () {
+					try {
+						if (window.localStorage.getItem('karthick-color-mode') === 'dark') {
+							document.documentElement.setAttribute('data-theme-mode', 'dark');
+						}
+					} catch {
+						// The page keeps the default light mode when storage is disabled.
+					}
+				})();
+			</script>
+		)}
 		{theme === 'karthick' && (
 			<>
 				<!-- Karthick uses these local fonts above the fold; preload prevents fallback text from changing the layout. -->

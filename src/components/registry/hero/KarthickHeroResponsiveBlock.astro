@@ -81,7 +81,7 @@ const secondaryHref = secondaryCTA
           </div>
         </div>
 
-        <div class="relative min-w-0 mb-4 h-[clamp(22rem,92vw,31rem)] md:mb-0 md:h-[clamp(30rem,62vw,38rem)] md:pb-6 md:pr-6 lg:mb-[clamp(0.75rem,1vw,1rem)] lg:h-[clamp(36rem,45vw,48rem)] lg:pb-[clamp(1rem,2vw,2rem)] lg:pr-[clamp(1.25rem,3vw,3rem)]" data-motion="fade" style="--motion-delay: 120ms; --motion-duration: 850ms; --motion-blur: 1.5px; --motion-distance: 0.4rem">
+        <div class="karthick-hero-portrait relative min-w-0 mb-4 aspect-[16/9] md:mb-0 md:aspect-auto md:h-[clamp(30rem,62vw,38rem)] md:pb-6 md:pr-6 lg:mb-[clamp(0.75rem,1vw,1rem)] lg:h-[clamp(36rem,45vw,48rem)] lg:pb-[clamp(1rem,2vw,2rem)] lg:pr-[clamp(1.25rem,3vw,3rem)]" data-motion="fade" style="--motion-delay: 120ms; --motion-duration: 850ms; --motion-blur: 1.5px; --motion-distance: 0.4rem">
           <svg class="pointer-events-none absolute inset-0 z-0 size-full overflow-hidden opacity-0 md:opacity-100" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true">
             <defs>
               <clipPath id="karthick-responsive-photo-blob" clipPathUnits="objectBoundingBox">
@@ -89,8 +89,8 @@ const secondaryHref = secondaryCTA
               </clipPath>
             </defs>
           </svg>
-          <figure class="relative z-10 grid h-full min-w-0 place-items-center overflow-hidden [clip-path:url(#karthick-responsive-photo-blob)] md:grid-rows-[minmax(0,1fr)] md:[&_picture]:block md:[&_picture]:h-full md:[&_picture]:min-h-0 md:[&_picture]:w-full md:[&_img]:w-full">
-            <SmartImage src={image} alt={imageAlt} width={900} height={1125} loading="eager" class="block h-full min-h-0 w-full object-cover object-center md:object-[center_35%] lg:object-cover" />
+          <figure class="karthick-hero-portrait-frame relative z-10 grid h-full min-w-0 place-items-center overflow-hidden md:grid-rows-[minmax(0,1fr)]">
+            <SmartImage src={image} alt={imageAlt} width={900} height={1125} loading="eager" class="block h-full min-h-0 w-full object-cover" />
           </figure>
         </div>
       </div>
@@ -110,6 +110,44 @@ const secondaryHref = secondaryCTA
 <style>
   :global(.karthick-responsive-hero) .karthick-stat {
     position: relative;
+    border-radius: var(--rounded-md);
+    transition: transform 220ms ease, background 220ms ease, box-shadow 220ms ease;
+  }
+
+  :global(.karthick-hero-portrait picture) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  :global(.karthick-hero-portrait img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 35%;
+    transition: transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  :global(.karthick-hero-portrait:hover img) {
+    transform: scale(1.035);
+  }
+
+  .karthick-hero-portrait-frame {
+    clip-path: none;
+  }
+
+  :global(.karthick-responsive-hero) .karthick-stat:hover {
+    z-index: 1;
+    background: linear-gradient(135deg, color-mix(in oklab, var(--color-brand-accent) 18%, transparent), transparent 85%);
+    box-shadow: 0 14px 32px -20px color-mix(in oklab, var(--color-brand-accent) 85%, transparent);
+    transform: translateY(-3px);
+  }
+
+  @media (min-width: 768px) {
+    .karthick-hero-portrait-frame {
+      clip-path: url(#karthick-responsive-photo-blob);
+    }
   }
 
   @media (max-width: 767px) {
@@ -144,6 +182,18 @@ const secondaryHref = secondaryCTA
       background-color: var(--color-brand-light);
       content: "";
       opacity: 0.35;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(.karthick-responsive-hero) .karthick-stat,
+    :global(.karthick-hero-portrait img) {
+      transition: none;
+    }
+
+    :global(.karthick-responsive-hero) .karthick-stat:hover,
+    :global(.karthick-hero-portrait:hover img) {
+      transform: none;
     }
   }
 </style>

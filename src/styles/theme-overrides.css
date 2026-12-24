@@ -20,3 +20,105 @@
 [data-theme="karthick"] .ui-type-cta-label {
   font-family: var(--font-heading) !important;
 }
+
+html[data-theme="karthick"][data-theme-mode="dark"] {
+  color-scheme: dark;
+  --color-surface: #17191e;
+  --color-surface-dim: #101216;
+  --color-surface-bright: #22252b;
+  --color-surface-container-lowest: #111318;
+  --color-surface-container-low: #17191e;
+  --color-surface-container: #1d2026;
+  --color-surface-container-high: #282b32;
+  --color-surface-container-highest: #363a42;
+  --color-on-surface: #f3efe8;
+  --color-on-surface-variant: #b6b2ab;
+  --color-outline: #555860;
+  --color-outline-variant: #363a42;
+  --color-surface-tint: #d7a47c;
+  --color-primary: #d7a47c;
+  --color-accent: #d7a47c;
+  --color-on-primary: #17191e;
+  --color-primary-container: #3a2d26;
+  --color-on-primary-container: #f3efe8;
+  --color-secondary: #c4b8aa;
+  --color-on-secondary: #17191e;
+  --color-secondary-container: #282b32;
+  --color-on-secondary-container: #f3efe8;
+  --color-tertiary: #a7b3c5;
+  --color-on-tertiary: #111318;
+  --color-tertiary-container: #29303a;
+  --color-on-tertiary-container: #e7edf5;
+  --color-background: #111318;
+  --color-on-background: #f3efe8;
+  --color-brand-primary: #d7a47c;
+  --color-brand-accent: #d7a47c;
+  --color-brand-dark: #f3efe8;
+  --color-brand-light: #111318;
+  --color-brand-cream: #191c21;
+  --ui-bg-base: #191c21;
+  --ui-bg-page: #111318;
+  --ui-bg-surface: #17191e;
+  --ui-bg-accent: #d7a47c;
+  --ui-elevation-soft: 0 16px 44px -24px rgb(0 0 0 / 0.62);
+  --ui-elevation-strong: 0 28px 72px -30px rgb(0 0 0 / 0.78);
+  --ui-text-on-light: #f3efe8;
+  --ui-text-on-light-subtle: rgb(243 239 232 / 0.68);
+  --ui-text-on-dark: #f3efe8;
+  --ui-text-on-dark-subtle: rgb(243 239 232 / 0.68);
+}
+
+html[data-theme="karthick"][data-theme-mode="dark"] body {
+  background-color: #111318;
+  color: #f3efe8;
+  transition: background-color 240ms ease, color 240ms ease;
+}
+
+html[data-theme="karthick"][data-theme-mode="dark"] .bg-brand-dark,
+html[data-theme="karthick"][data-theme-mode="dark"] [class~="bg-brand-dark/90"],
+html[data-theme="karthick"][data-theme-mode="dark"] [class~="bg-brand-dark/95"] {
+  background-color: #0c0e12;
+}
+
+html[data-theme="karthick"][data-theme-mode="dark"] [class~="bg-brand-dark/60"] {
+  background-color: rgb(12 14 18 / 0.68);
+}
+
+html[data-theme="karthick"][data-theme-mode="dark"] [class~="bg-brand-dark/35"] {
+  background-color: rgb(12 14 18 / 0.72);
+}
+
+html[data-theme="karthick"][data-theme-mode="dark"] .text-brand-light {
+  color: #f3efe8;
+}
+
+html[data-theme="karthick"][data-theme-mode="dark"] .bg-white,
+html[data-theme="karthick"][data-theme-mode="dark"] [class~="bg-white/95"] {
+  background-color: #17191e;
+}
+
+html[data-theme="karthick"][data-theme-mode="dark"] [data-site-header-static],
+html[data-theme="karthick"][data-theme-mode="dark"] [data-site-header-fixed] {
+  border-color: rgb(255 255 255 / 0.09);
+  background-color: rgb(20 22 27 / 0.96);
+  color: #f3efe8;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.24);
+  transition: background-color 240ms ease, color 240ms ease, border-color 240ms ease, box-shadow 240ms ease;
+}
+
+html[data-theme="karthick"][data-theme-mode="dark"] .career-card {
+  border-color: rgb(255 255 255 / 0.1);
+}
+
+html[data-theme="karthick"][data-theme-mode="dark"] ::selection {
+  background: rgb(215 164 124 / 0.35);
+  color: #fffaf4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="karthick"][data-theme-mode="dark"] body,
+  html[data-theme="karthick"][data-theme-mode="dark"] [data-site-header-static],
+  html[data-theme="karthick"][data-theme-mode="dark"] [data-site-header-fixed] {
+    transition: none;
+  }
+}

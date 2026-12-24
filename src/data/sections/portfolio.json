@@ -41,14 +41,14 @@
     {
       "title": "Marka premium z nową stroną",
       "category": "Strony internetowe",
-      "img": "/assets/images/t001-karthick/t001-karthick-project-laptop.webp",
+      "img": "/carousal/AI empathy.png",
       "span": "md:col-span-2 md:row-span-1",
       "height": "h-[400px]"
     },
     {
       "title": "Nowy wizerunek dla ambitnej marki",
       "category": "Marki",
-      "img": "/assets/images/t001-karthick/t001-karthick-project-building.webp",
+      "img": "/carousal/ecommerce.jpg",
       "span": "md:col-span-1 md:row-span-1",
       "height": "h-[400px]"
     }

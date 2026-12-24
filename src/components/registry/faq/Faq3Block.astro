@@ -51,26 +51,136 @@ const list = items && items.length > 0 ? items : fallback?.items ?? [];
     <div class="mx-auto mt-12 w-full max-w-3xl space-y-3" data-accordion>
       {list.map((item, index) => (
         <details
-          class="group ui-bg-surface ui-radius-lg overflow-hidden border border-brand-dark/10 transition-colors duration-300 open:border-brand-dark/20"
+          class="career-card group ui-bg-surface ui-radius-lg overflow-hidden border border-brand-dark/10"
           open={index === 0 ? true : undefined}
         >
-          <summary class="flex w-full cursor-pointer list-none items-center justify-between gap-6 px-5 py-5 text-left md:px-7 md:py-6">
-            <Heading tag="h3" class="!m-0 pr-4 !text-[17px] leading-snug font-medium text-brand-dark md:!text-[18px]">
+          <summary class="career-card__summary flex w-full cursor-pointer list-none items-center justify-between gap-5 px-5 py-5 text-left md:px-7 md:py-6">
+            <span class="career-card__number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+            <Heading tag="h3" class="career-card__title !m-0 min-w-0 flex-1 pr-1 !text-[17px] leading-snug font-medium text-brand-dark md:!text-[18px]">
               {item.q}
             </Heading>
-            <span class="flex size-8 shrink-0 items-center justify-center rounded-full border border-brand-dark/15 text-brand-primary transition-transform duration-300 group-open:rotate-45">
-              <svg xmlns="http://www.w3.org/2000/svg" class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <span class="career-card__toggle flex size-9 shrink-0 items-center justify-center rounded-full border border-brand-dark/15 text-brand-primary">
+              <svg xmlns="http://www.w3.org/2000/svg" class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-7-7h14" />
               </svg>
             </span>
           </summary>
-          <div class="px-5 pb-6 md:px-7">
-            <Text variant="feature-body-sm" class="max-w-2xl ui-text-on-light-subtle">
-              {item.a}
-            </Text>
+          <div class="career-card__answer">
+            <div class="career-card__answer-inner px-5 pb-6 md:px-7">
+              <Text variant="feature-body-sm" class="career-card__copy max-w-2xl ui-text-on-light-subtle">
+                {item.a}
+              </Text>
+            </div>
           </div>
         </details>
       ))}
     </div>
   </div>
 </Section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-accordion]').forEach((accordion) => {
+    if (accordion.dataset.exclusiveBound === 'true') return;
+    accordion.dataset.exclusiveBound = 'true';
+    const cards = Array.from(accordion.querySelectorAll<HTMLDetailsElement>('details'));
+    cards.forEach((card) => {
+      card.addEventListener('toggle', () => {
+        if (!card.open) return;
+        cards.forEach((other) => {
+          if (other !== card) other.open = false;
+        });
+      });
+    });
+  });
+</script>
+
+<style>
+  .career-card {
+    position: relative;
+    background:
+      linear-gradient(115deg, color-mix(in srgb, var(--color-brand-accent) 4%, transparent), transparent 48%),
+      var(--ui-bg-surface);
+    box-shadow: var(--ui-elevation-soft);
+    transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease, background-color 220ms ease;
+  }
+
+  .career-card:hover,
+  .career-card[open] {
+    border-color: color-mix(in srgb, var(--color-brand-accent) 48%, transparent);
+    box-shadow: var(--ui-elevation-strong);
+    transform: translateY(-2px);
+  }
+
+  .career-card__summary {
+    min-height: 5.25rem;
+  }
+
+  .career-card__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .career-card__summary:focus-visible {
+    outline: 2px solid var(--color-brand-accent);
+    outline-offset: -4px;
+    border-radius: var(--ui-radius-lg);
+  }
+
+  .career-card__number {
+    display: grid;
+    width: 2rem;
+    height: 2rem;
+    flex: 0 0 auto;
+    place-items: center;
+    border-radius: 9999px;
+    background: color-mix(in srgb, var(--color-brand-accent) 12%, transparent);
+    color: var(--color-brand-accent);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  .career-card[open] .career-card__number {
+    background: var(--color-brand-accent);
+    color: var(--color-on-primary);
+  }
+
+  .career-card__toggle {
+    color: var(--color-brand-accent);
+    transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 220ms ease, color 220ms ease;
+  }
+
+  .career-card[open] .career-card__toggle {
+    transform: rotate(45deg);
+    border-color: var(--color-brand-accent);
+    background: color-mix(in srgb, var(--color-brand-accent) 12%, transparent);
+  }
+
+  .career-card__answer {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .career-card[open] .career-card__answer {
+    grid-template-rows: 1fr;
+  }
+
+  .career-card__answer-inner {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .career-card__copy {
+    padding-top: 0.15rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .career-card,
+    .career-card__number,
+    .career-card__toggle,
+    .career-card__answer {
+      transition: none;
+    }
+  }
+</style>

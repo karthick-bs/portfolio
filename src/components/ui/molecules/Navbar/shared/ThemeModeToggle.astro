@@ -1,0 +1,117 @@
+<button
+  type="button"
+  class="theme-mode-toggle"
+  data-theme-mode-toggle
+  aria-label="Switch to dark theme"
+  aria-pressed="false"
+  title="Switch to dark theme"
+>
+  <svg data-theme-icon-moon class="size-[1.05rem]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M20.2 15.1A8.6 8.6 0 0 1 8.9 3.8 8.7 8.7 0 1 0 20.2 15.1Z" />
+  </svg>
+  <svg data-theme-icon-sun class="size-[1.05rem] hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+    <circle cx="12" cy="12" r="4" />
+    <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+  </svg>
+</button>
+
+<script>
+  const storageKey = 'karthick-color-mode';
+  const darkModeValue = 'dark';
+
+  function applySavedThemeMode() {
+    try {
+      const savedMode = window.localStorage.getItem(storageKey);
+      if (savedMode === 'dark' || savedMode === 'light') {
+        document.documentElement.setAttribute('data-theme-mode', savedMode);
+      }
+    } catch {
+      // Keep the current mode when storage is disabled.
+    }
+  }
+
+  function updateThemeModeButtons() {
+    const isDark = document.documentElement.getAttribute('data-theme-mode') === darkModeValue;
+    document.querySelectorAll<HTMLButtonElement>('[data-theme-mode-toggle]').forEach((button) => {
+      const label = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+      button.setAttribute('aria-label', label);
+      button.setAttribute('title', label);
+      button.setAttribute('aria-pressed', String(isDark));
+      button.querySelector('[data-theme-icon-moon]')?.classList.toggle('hidden', isDark);
+      button.querySelector('[data-theme-icon-sun]')?.classList.toggle('hidden', !isDark);
+    });
+  }
+
+  function setupThemeModeButtons() {
+    applySavedThemeMode();
+    document.querySelectorAll<HTMLButtonElement>('[data-theme-mode-toggle]').forEach((button) => {
+      if (button.dataset.bound === 'true') return;
+      button.dataset.bound = 'true';
+      button.addEventListener('click', () => {
+        const isDark = document.documentElement.getAttribute('data-theme-mode') !== darkModeValue;
+        document.documentElement.setAttribute('data-theme-mode', isDark ? darkModeValue : 'light');
+        try {
+          window.localStorage.setItem(storageKey, isDark ? darkModeValue : 'light');
+        } catch {
+          // Theme switching remains available when storage is disabled.
+        }
+        updateThemeModeButtons();
+      });
+    });
+    updateThemeModeButtons();
+  }
+
+  document.addEventListener('astro:page-load', setupThemeModeButtons);
+  window.addEventListener('storage', (event) => {
+    if (event.key !== storageKey) return;
+    const savedMode = event.newValue;
+    if (savedMode === 'dark' || savedMode === 'light') {
+      document.documentElement.setAttribute('data-theme-mode', savedMode);
+    }
+    updateThemeModeButtons();
+  });
+  setupThemeModeButtons();
+</script>
+
+<style>
+  .theme-mode-toggle {
+    display: inline-flex;
+    width: 2.65rem;
+    height: 2.65rem;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid currentColor;
+    border-color: color-mix(in srgb, currentColor 18%, transparent);
+    border-radius: 9999px;
+    background: color-mix(in srgb, var(--color-brand-accent) 9%, transparent);
+    color: inherit;
+    cursor: pointer;
+    transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+  }
+
+  .theme-mode-toggle:hover {
+    transform: translateY(-1px);
+    border-color: var(--color-brand-accent);
+    background: color-mix(in srgb, var(--color-brand-accent) 18%, transparent);
+    color: var(--color-brand-accent);
+  }
+
+  .theme-mode-toggle:focus-visible {
+    outline: 2px solid var(--color-brand-accent);
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 420px) {
+    .theme-mode-toggle {
+      width: 2.4rem;
+      height: 2.4rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .theme-mode-toggle {
+      transition: none;
+    }
+  }
+</style>
